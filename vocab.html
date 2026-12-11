@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>印尼语 200 日常口语高频词 · 音标 · 例句</title>
+<meta name="description" content="200 个日常口语高频印尼语词，分 8 组，含国际音标、词性、释义、例句与译文，支持搜索、朗读与自测。">
+<style>
+  :root{
+    --paper:#f6f2ea;
+    --card:#fffdf8;
+    --ink:#1b2420;
+    --muted:#6f766f;
+    --line:#e3dccd;
+    --accent:#126a5c;
+    --accent-2:#0e5649;
+    --amber:#c08324;
+    --serif:Georgia,"Iowan Old Style","Times New Roman","Songti SC",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;
+  }
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  button{font-family:inherit}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(560px 280px at 88% 8%,rgba(33,122,105,.38),transparent 70%),
+      linear-gradient(175deg,#13241f 0%,#0d1a17 100%);
+    color:#f4efe4;padding:56px 0 40px;
+  }
+  .eyebrow{margin:0 0 16px;font-size:11px;letter-spacing:.24em;color:#93b3a8;text-transform:uppercase}
+  h1{
+    margin:0 0 14px;font-family:var(--serif);font-weight:600;letter-spacing:.01em;
+    font-size:clamp(30px,4.4vw,44px);line-height:1.16;
+  }
+  .lede{margin:0;max-width:54ch;color:#c3cfc7;font-size:14.5px}
+  .lede b{color:#fff;font-weight:600}
+  .nw{white-space:nowrap}
+  .stats{
+    display:flex;flex-wrap:wrap;gap:34px;list-style:none;margin:30px 0 0;padding:20px 0 0;
+    border-top:1px solid rgba(255,255,255,.13);
+  }
+  .stats b{display:block;font-family:var(--serif);font-size:23px;color:#fff;font-weight:600}
+  .stats span{font-size:11.5px;letter-spacing:.08em;color:#93b3a8}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(246,242,234,.94);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 6px 18px rgba(20,25,20,.05);
+  }
+  .bar{display:flex;align-items:center;gap:14px;padding:11px 24px 8px;flex-wrap:wrap}
+  .search{position:relative;flex:1 1 240px;max-width:360px}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:#8b908a;fill:none;stroke-width:1.8}
+  .search input{
+    width:100%;padding:8px 12px 8px 33px;font-size:13px;color:var(--ink);
+    background:#fffdf8;border:1px solid var(--line);border-radius:8px;outline:none;
+  }
+  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(18,106,92,.13)}
+  .search input::placeholder{color:#9aa09a}
+
+  .chips-wrap{padding:0 24px 10px;overflow:hidden}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;cursor:pointer;white-space:nowrap;
+    border:1px solid var(--line);background:#fffdf8;color:#4d544e;
+    font-size:12.5px;padding:6px 11px;border-radius:999px;transition:.15s;
+  }
+  .chip:hover{border-color:#c9c0ae;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .btn{
+    cursor:pointer;font-size:12.5px;padding:6px 11px;border-radius:999px;
+    border:1px solid var(--line);background:#fffdf8;color:#4d544e;transition:.15s;
+  }
+  .btn:hover{border-color:#c9c0ae}
+  .btn[aria-pressed="true"]{background:#e8f0ec;border-color:#a9c4b9;color:var(--accent-2)}
+  .known{
+    font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;
+    margin-left:4px;white-space:nowrap;
+  }
+  .known b{color:var(--accent);font-weight:600}
+  .progress{height:3px;background:#e8e1d3}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#41a48d);transition:width .35s ease}
+
+  /* ---------- voice ---------- */
+  .voice-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 24px 10px}
+  .voice-label{font-size:12px;color:var(--muted);white-space:nowrap}
+  .voice-row select{max-width:320px;padding:5px 8px;font-size:12px;color:var(--ink);background:#fffdf8;border:1px solid var(--line);border-radius:6px;outline:none}
+  .voice-row select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(18,106,92,.13)}
+  .voice-status{font-size:12px;color:var(--muted);line-height:1.4}
+  .voice-status.ok{color:var(--accent)}
+  .voice-status.warn{color:var(--amber)}
+
+  /* ---------- main ---------- */
+  main{padding:30px 0 72px}
+  .hint{
+    margin:0 0 26px;font-size:12.5px;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;
+  }
+  .hint kbd{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
+    padding:1px 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;
+    background:#fffdf8;color:#555c56;
+  }
+  .status{
+    margin:-14px 0 22px;font-size:12.5px;color:var(--accent-2);
+    font-variant-numeric:tabular-nums;
+  }
+  .empty{
+    margin:40px 0;padding:34px;text-align:center;color:var(--muted);font-size:13.5px;
+    border:1px dashed #d6cdbc;border-radius:12px;background:#faf7f0;
+  }
+  .group{margin:0 0 40px;scroll-margin-top:100px}
+  .group[hidden]{display:none}
+  .group h2{
+    display:flex;align-items:baseline;gap:10px;margin:0 0 14px;padding-left:12px;
+    border-left:3px solid var(--accent);font-size:15px;font-weight:600;letter-spacing:.02em;
+  }
+  .gcount{font-weight:400;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(322px,1fr));gap:14px}
+  .group[hidden]+.group{margin-top:0}
+
+  /* ---------- card ---------- */
+  .card{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:11px;
+    padding:13px 15px 12px;transition:border-color .15s,box-shadow .15s,opacity .2s;
+    break-inside:avoid;
+  }
+  .card:hover{border-color:#cfc5b1;box-shadow:0 3px 14px rgba(40,35,25,.06)}
+  .card.done{background:#f2f6f1;border-color:#d6e2d8}
+  .card.done .word{color:#5a6b60}
+  .card-top{display:flex;align-items:baseline;gap:8px;min-height:24px}
+  .num{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;
+    color:#b0a795;letter-spacing:.04em;min-width:22px;
+  }
+  .word{
+    margin:0;font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.005em;
+    line-height:1.25;
+  }
+  .word button{
+    all:unset;cursor:pointer;border-radius:3px;
+  }
+  .word button:hover{color:var(--accent);box-shadow:inset 0 -1px 0 rgba(18,106,92,.45)}
+  .word button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .pos{font-family:var(--serif);font-style:italic;font-size:12.5px;color:#8a6a3c}
+  .star{
+    margin-left:auto;flex:0 0 auto;cursor:pointer;border:0;background:none;padding:0 2px;
+    font-size:16px;line-height:1;color:#cdc4b2;transition:transform .12s,color .15s;
+  }
+  .star:hover{transform:scale(1.15);color:var(--amber)}
+  .star.on{color:var(--amber)}
+  .ipa{
+    margin:3px 0 0;font-size:14px;color:var(--accent);
+    font-family:"Charis SIL","Doulos SIL","Lucida Grande",Arial,"Helvetica Neue",sans-serif;
+    letter-spacing:.015em;
+  }
+  .cn{margin:7px 0 0;font-size:13.5px;color:#39413c}
+  .ex{
+    margin:9px 0 0;font-family:var(--serif);font-size:14px;line-height:1.58;color:#232a27;
+  }
+  .ex mark{
+    background:linear-gradient(transparent 56%,#ffe3a3 56%);
+    color:inherit;padding:0 1px;border-radius:2px;
+  }
+  .zh{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+
+  /* 隐藏中文自测：模糊，悬停或轻点卡片查看 */
+  body.hide-zh .cn,body.hide-zh .zh{filter:blur(5.5px);transition:filter .18s;cursor:pointer}
+  body.hide-zh .card:hover .cn,body.hide-zh .card:hover .zh,
+  body.hide-zh .card.peek .cn,body.hide-zh .card.peek .zh{filter:none}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);background:#f1ece1;padding:34px 0 46px}
+  footer h2{margin:0 0 12px;font-size:13px;letter-spacing:.06em;color:#4d544e}
+  footer p{margin:0 0 8px;font-size:12.5px;color:var(--muted);max-width:78ch}
+  footer .reset{
+    margin-top:14px;font-size:12px;color:#8a8272;background:none;border:0;padding:0;
+    text-decoration:underline dotted;cursor:pointer;
+  }
+  footer .reset:hover{color:#5b5344}
+  a{color:var(--accent)}
+
+  @media (max-width:760px){
+    .hero{padding:40px 0 30px}
+    .wrap{padding:0 16px}
+    .bar{padding:10px 16px 6px;gap:10px}
+    .search{max-width:none;flex:1 1 100%}
+    .chips-wrap{padding:0 16px 10px}
+    .voice-row{padding:0 16px 10px}
+    .voice-row select{max-width:100%;flex:1 1 180px}
+    .actions{flex:1 1 100%;justify-content:flex-start}
+    .known{margin-left:auto}
+    .grid{grid-template-columns:1fr;gap:12px}
+    main{padding-top:22px}
+    .hint{font-size:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    body{background:#fff}
+    .hero{background:#fff;color:#000;padding:0 0 14px;border-bottom:1px solid #bbb}
+    .hero .lede,.stats,.eyebrow{display:none}
+    h1{font-size:22px;color:#000}
+    .toolbar,.hint,.empty,.star,footer .reset{display:none}
+    body.hide-zh .cn,body.hide-zh .zh{filter:none}
+    main{padding:14px 0 0}
+    .group{margin-bottom:18px}
+    .grid{grid-template-columns:1fr 1fr;gap:8px}
+    .card{box-shadow:none;border-color:#ccc;padding:8px 10px}
+    .card.done{background:#fff}
+    .group h2{break-after:avoid}
+    .word{font-size:15px}
+    .ex{font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Kosakata · 200 kata</p>
+    <h1>印尼语 200 日常口语高频词</h1>
+    <p class="lede">8 组 × 25 词，覆盖日常口语里最常出现的一批词。每条含 <b>国际音标</b>、<span class="nw">词性</span>、释义、印尼语例句与译文；点单词可朗读。本版已把 26 个书面/低频词换成更常用的口语词。</p>
+    <ul class="stats">
+      <li><b>200</b><span>词条</span></li>
+      <li><b>8</b><span>场景分组</span></li>
+      <li><b>200</b><span>条例句</span></li>
+      <li><b>/IPA/</b><span>国际音标</span></li>
+    </ul>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap bar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+      <input id="q" type="search" placeholder="搜索单词、释义或例句…" autocomplete="off" aria-label="搜索词条">
+    </label>
+    <div class="actions">
+      <button class="btn" id="hideZh" aria-pressed="false" title="遮住中文，先猜再点开">隐藏中文</button>
+      <button class="btn" id="onlyTodo" aria-pressed="false" title="过滤掉已标记掌握的词">只看未掌握</button>
+      <span class="known" id="known">已掌握 <b>0</b>/200</span>
+    </div>
+  </div>
+  <div class="wrap chips-wrap">
+    <div class="chips" id="chips" role="group" aria-label="按分组筛选"></div>
+  </div>
+  <div class="wrap voice-row">
+    <span class="voice-label">朗读语音</span>
+    <select id="voice" aria-label="选择朗读语音"></select>
+    <button class="btn" id="testVoice" type="button">试听</button>
+    <span class="voice-status" id="voiceStatus" aria-live="polite"></span>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+</div>
+
+<main class="wrap">
+  <p class="hint">
+    <span>点击单词朗读；点击例句读整句</span>
+    <span>朗读使用系统语音，可在上方「朗读语音」切换</span>
+    <span>按 <kbd>/</kbd> 搜索，<kbd>Esc</kbd> 清空</span>
+    <span>点 <span aria-hidden="true">☆</span> 标记已掌握，进度存在本机</span>
+  </p>
+  <p class="status" id="status" hidden></p>
+  <div id="groups"></div>
+  <p class="empty" id="empty" hidden>没有匹配的词条。试试别的关键词，或点「全部」。</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>怎么用这份词表</h2>
+    <p>每天 20 个，10 天过一轮；先只看印尼语例句猜词义，再对照释义和译文。第二天开始新词前，遮住译文复述前一天那 20 个句子。</p>
+    <p>本版保持 200 词，把「程度与数量」改为「数字与数量」并加入 16 个数字；上一版的大部分日常口语替换继续保留；掌握进度按单词记录，旧版标记会尽量迁移。</p>
+    <p>语音：默认优先 Amira（ms-MY）——印尼语和马来语很接近，读这些词自然准确；也可以选系统印尼语 Damayanti（id-ID）。如果都没有，请在系统语音设置里安装对应语音。</p>
+    <p>Chrome 提示：第一次朗读如果仍像默认外语，点一次「试听」初始化语音；在下拉里可选 Amira 或 Damayanti。</p>
+    <p>优先啃第一、八组——动词和连接虚词决定句子能不能搭起来，其余各组按场景补词即可。</p>
+    <p>音标只标音段、不标重音：印尼语重音不区分词义，多数落在倒数第二音节。字母 e 有两种读法——/e/（如 meja）与 /ə/（如 besar），词表按标准语逐词标注。</p>
+    <button class="reset" id="reset">清空本机掌握进度</button>
+  </div>
+</footer>
+
+<script>
+window.__VOCAB__ = {"themes":[{"name":"一、核心动作","items":[["pergi","/pərɡi/","v.","去","Saya pergi ke kantor setiap pagi.","我每天早上都去办公室。"],["datang","/dataŋ/","v.","来","Dia datang terlambat kemarin.","他昨天来晚了。"],["makan","/makan/","v.","吃","Kami makan nasi goreng malam ini.","我们今晚吃炒饭。"],["minum","/minum/","v.","喝","Saya minum kopi tanpa gula.","我喝不加糖的咖啡。"],["tidur","/tidur/","v.","睡觉","Anak itu tidur lebih awal.","那个孩子睡得比较早。"],["bangun","/baŋun/","v.","起床；建造","Saya bangun pukul lima pagi.","我早上五点起床。"],["duduk","/duduk/","v.","坐","Silakan duduk di sini.","请坐这里。"],["berdiri","/bərdiri/","v.","站；站立","Dia berdiri di depan pintu.","他站在门口。"],["jalan","/dʒalan/","v./n.","走；路","Kami berjalan kaki ke pasar.","我们走路去市场。"],["lari","/lari/","v.","跑","Dia berlari cepat sekali.","他跑得很快。"],["lihat","/lihat/","v.","看；看见","Lihat gambar ini dengan hati-hati.","仔细看这张图。"],["dengar","/dəŋar/","v.","听；听见","Saya mendengar suara hujan.","我听到雨声。"],["bicara","/bitʃara/","v.","说话；谈话","Kami berbicara tentang rencana itu.","我们谈论那个计划。"],["bilang","/bilaŋ/","v.","说（口语）","Dia bilang bahwa dia sibuk.","他说他很忙。"],["tahu","/tahu/","v.","知道","Saya tidak tahu jawabannya.","我不知道答案。"],["pikir","/pikir/","v.","想；思考","Saya pikir dia benar.","我觉得他是对的。"],["mau","/mau̯/","v.","想要","Kamu mau pergi sekarang?","你现在想去吗？"],["bisa","/bisa/","v.","能；会","Dia bisa berbahasa Mandarin.","他会说中文。"],["buat","/buat/","v.","做；制作","Ibu membuat kue untuk tamu.","妈妈为客人做蛋糕。"],["kerja","/kərdʒa/","v./n.","工作","Ayah bekerja di bank.","爸爸在银行工作。"],["belajar","/bəladʒar/","v.","学习","Saya belajar bahasa Indonesia.","我在学印尼语。"],["ambil","/ambil/","v.","拿；取","Tolong ambil buku itu.","请把那本书拿来。"],["beri","/bəri/","v.","给","Dia memberi saya hadiah kecil.","他送了我一件小礼物。"],["pakai","/pakai̯/","v.","用；穿","Jangan memakai sepatu di dalam rumah.","别在屋里穿鞋。"],["coba","/tʃoba/","v.","试；尝试","Coba lagi besok pagi.","明天早上再试一次。"]]},{"name":"二、日常生活","items":[["rumah","/rumah/","n.","家；房子","Rumah mereka dekat sungai.","他们的家靠近河边。"],["kamar","/kamar/","n.","房间","Kamar ini bersih dan terang.","这个房间干净明亮。"],["pintu","/pintu/","n.","门","Tolong tutup pintu itu.","请关上那扇门。"],["meja","/medʒa/","n.","桌子","Buku itu ada di atas meja.","那本书在桌上。"],["kursi","/kursi/","n.","椅子","Kursi ini terlalu rendah.","这把椅子太低了。"],["makanan","/makanan/","n.","食物","Makanan rumah sakit cukup enak.","医院的食物还不错。"],["minuman","/minuman/","n.","饮料","Minuman dingin lebih segar.","冷饮更清爽。"],["air","/air/","n.","水","Air di sungai itu jernih.","那条河的水很清澈。"],["nasi","/nasi/","n.","米饭","Saya makan nasi dua kali sehari.","我一天吃两顿米饭。"],["kopi","/kopi/","n.","咖啡","Kopi ini terlalu pahit.","这咖啡太苦了。"],["pasar","/pasar/","n.","市场","Pasar itu buka pagi hari.","那个市场早上开门。"],["toko","/toko/","n.","商店","Toko itu menjual sepatu.","那家店卖鞋。"],["uang","/uaŋ/","n.","钱","Uang saya sudah habis.","我的钱已经花完了。"],["harga","/harɡa/","n.","价格","Harga beras naik lagi.","米价又涨了。"],["baju","/badʒu/","n.","衣服","Baju ini bagus tapi mahal.","这件衣服好看但很贵。"],["sepatu","/səpatu/","n.","鞋","Sepatu baru saya kotor.","我的新鞋脏了。"],["mobil","/mobil/","n.","汽车","Mobil itu berwarna merah.","那辆车是红色的。"],["motor","/motor/","n.","摩托车","Dia pergi ke kantor naik motor.","他骑摩托车去上班。"],["kota","/kota/","n.","城市","Kota ini sangat ramai.","这座城市很热闹。"],["kampung","/kampuŋ/","n.","村庄；乡下","Kakek tinggal di kampung.","祖父住在乡下。"],["sekolah","/səkolah/","n.","学校","Sekolah kami mulai pukul tujuh.","我们学校七点开始上课。"],["kantor","/kantor/","n.","办公室","Kantor saya dekat stasiun.","我的办公室靠近车站。"],["warung","/waruŋ/","n.","小食摊；小店","Kami sarapan di warung dekat rumah.","我们在家附近的小店吃早饭。"],["telepon","/telepon/","n./v.","电话；打电话","Telepon saya berbunyi terus.","我的电话一直响。"],["jam","/dʒam/","n.","小时；钟表","Sekarang jam delapan pagi.","现在是早上八点。"]]},{"name":"三、人与社会","items":[["orang","/oraŋ/","n.","人","Ada banyak orang di pasar.","市场上人很多。"],["adik","/adik/","n.","弟弟；妹妹","Adik saya masih sekolah.","我弟弟（妹妹）还在上学。"],["laki-laki","/lakilaki/","n.","男人","Laki-laki itu guru bahasa.","那个男人是语言老师。"],["perempuan","/pərəmpuan/","n.","女人","Perempuan itu dokter hewan.","那位女士是兽医。"],["anak","/anak/","n.","孩子","Anak-anak bermain di halaman.","孩子们在院子里玩。"],["ibu","/ibu/","n.","母亲；妈妈","Ibu sedang memasak.","妈妈正在做饭。"],["ayah","/ayah/","n.","父亲；爸爸","Ayah membaca koran setiap pagi.","爸爸每天早上看报纸。"],["keluarga","/kəluarɡa/","n.","家庭","Keluarga kami tinggal di Bandung.","我们家住在万隆。"],["teman","/təman/","n.","朋友","Teman saya dari Jepang.","我的朋友来自日本。"],["guru","/ɡuru/","n.","老师","Guru itu menjelaskan dengan sabar.","那位老师耐心地讲解。"],["murid","/murid/","n.","学生","Murid-murid berbaris di halaman.","学生们在院子里排队。"],["dokter","/doktər/","n.","医生","Dokter menyarankan saya istirahat.","医生建议我休息。"],["polisi","/polisi/","n.","警察","Polisi mengatur lalu lintas.","警察在指挥交通。"],["ojek","/odʒek/","n.","摩托出租","Saya naik ojek ke kantor.","我坐摩托出租去办公室。"],["teman kerja","/təman kərdʒa/","n.","同事","Teman kerja saya ramah.","我的同事很友好。"],["turis","/turis/","n.","游客","Banyak turis datang ke Bali.","很多游客来巴厘岛。"],["satpam","/satpam/","n.","保安","Satpam itu membantu kami.","那位保安帮了我们。"],["tamu","/tamu/","n.","客人","Ada tamu di rumah.","家里有客人。"],["warga","/warɡa/","n.","居民；公民","Warga bergotong royong membersihkan kali.","居民们一起清理河道。"],["tetangga","/tətaŋɡa/","n.","邻居","Tetangga kami sangat ramah.","我们的邻居很友善。"],["atasan","/atasan/","n.","上司；老板","Atasan saya baik.","我老板人很好。"],["acara","/atʃara/","n.","活动；节目","Acara itu mulai jam tujuh.","活动七点开始。"],["bahasa","/bahasa/","n.","语言","Bahasa Indonesia mudah dipelajari.","印尼语不难学。"],["doa","/doa/","n.","祈祷","Jangan lupa doa.","别忘了祈祷。"],["berita","/bərita/","n.","新闻","Berita itu belum pasti.","那条新闻还不确定。"]]},{"name":"四、思考与交流","items":[["kata","/kata/","n.","词；话","Kata itu sulit dieja.","那个词很难拼写。"],["cerita","/tʃərita/","n.","故事","Cerita itu sangat menarik.","那个故事很有趣。"],["tanya","/tanja/","v.","问","Dia bertanya tentang alamat saya.","他问了我的地址。"],["jawab","/dʒawab/","v.","回答","Tolong jawab pertanyaan ini.","请回答这个问题。"],["jelaskan","/dʒəlaskan/","v.","解释","Guru menjelaskan rumus itu.","老师解释了那个公式。"],["setuju","/sətudʒu/","v.","同意","Saya setuju dengan pendapat Anda.","我同意您的看法。"],["ngobrol","/ŋobrol/","v.","聊天（口语）","Kita ngobrol di kafe.","我们在咖啡馆聊天。"],["alasan","/alasan/","n.","理由","Apa alasan kamu datang terlambat?","你迟到的理由是什么？"],["masalah","/masalah/","n.","问题；麻烦","Masalah ini butuh solusi cepat.","这个问题需要快速解决。"],["janji","/dʒandʒi/","n./v.","约定；承诺","Jangan lupa janji kita.","别忘了我们的约定。"],["bohong","/bohoŋ/","v./adj.","撒谎；假的","Jangan bohong.","别撒谎。"],["arti","/arti/","n.","意思；含义","Apa arti kata ini?","这个词是什么意思？"],["maksud","/maksud/","n.","意图；意思","Apa maksud kalimat itu?","那句话是什么意思？"],["percaya","/pərtʃaja/","v.","相信","Saya percaya padamu.","我相信你。"],["semoga","/səmoɡa/","adv.","希望；但愿","Semoga kamu cepat sembuh.","希望你早日康复。"],["ingat","/iŋat/","v.","记得","Saya ingat nama guru itu.","我记得那位老师的名字。"],["lupa","/lupa/","v.","忘记","Jangan lupa bawa payung.","别忘了带伞。"],["mengerti","/məŋərti/","v.","明白；懂","Saya mengerti penjelasan Anda.","我明白您的解释。"],["ngerti","/ŋərti/","v.","明白（口语）","Saya ngerti.","我明白。"],["baca","/batʃa/","v.","读","Saya membaca buku itu semalam.","我昨晚读了那本书。"],["tulis","/tulis/","v.","写","Tulis nama Anda di sini.","在这里写下你的名字。"],["kabar","/kabar/","n.","消息；近况","Apa kabar hari ini?","今天过得怎么样？"],["nama","/nama/","n.","名字","Nama saya Sari.","我叫莎丽。"],["alamat","/alamat/","n.","地址","Alamat rumahnya di mana?","他家的地址在哪儿？"],["nomor","/nomor/","n.","号码","Nomor telepon saya baru.","我的电话号码是新的。"]]},{"name":"五、时间与变化","items":[["hari","/hari/","n.","天；日子","Hari ini cuaca cerah.","今天天气晴朗。"],["minggu","/miŋɡu/","n.","星期；周","Kami bertemu setiap minggu.","我们每周见面。"],["bulan","/bulan/","n.","月；月亮","Bulan depan saya pindah.","下个月我搬家。"],["tahun","/tahun/","n.","年","Tahun ini panen bagus.","今年收成不错。"],["pagi","/paɡi/","n.","早上","Pagi itu masih gelap.","那天早上还很黑。"],["siang","/siaŋ/","n.","中午；白天","Siang ini panas sekali.","今天中午很热。"],["sore","/sore/","n.","傍晚","Sore hari kami jalan-jalan.","傍晚我们散步。"],["malam","/malam/","n.","夜晚","Malam ini bintangnya terang.","今晚星星很亮。"],["sekarang","/səkaraŋ/","adv.","现在","Sekarang saya tinggal di Jakarta.","我现在住在雅加达。"],["nanti","/nanti/","adv.","稍后；待会儿","Nanti saya telepon kamu.","我稍后给你打电话。"],["besok","/bəsok/","adv.","明天","Besok kami berangkat pagi.","我们明天早上出发。"],["kemarin","/kəmarin/","adv.","昨天","Kemarin hujan sepanjang hari.","昨天下了一整天雨。"],["sudah","/sudah/","adv.","已经","Saya sudah makan.","我已经吃了。"],["belum","/bəlum/","adv.","还没","Dia belum datang.","他还没来。"],["pernah","/pərnah/","adv.","曾经","Saya pernah ke Bali.","我去过巴厘岛。"],["selalu","/səlalu/","adv.","总是","Dia selalu datang tepat waktu.","他总是准时到。"],["sering","/səriŋ/","adv.","经常","Kami sering makan di luar.","我们经常在外面吃饭。"],["jarang","/dʒaraŋ/","adv.","很少","Sekarang dia jarang berolahraga.","现在他很少运动。"],["kadang","/kadaŋ/","adv.","有时","Kadang saya masak sendiri.","有时我自己做饭。"],["mulai","/mulai̯/","v.","开始","Kelas mulai pukul delapan.","课八点开始。"],["selesai","/sələsai̯/","v.","结束；完成","Pekerjaan itu selesai kemarin.","那项工作昨天完成了。"],["langsung","/laŋsuŋ/","adv.","马上；直接","Saya langsung pulang.","我马上回家。"],["sebentar","/səbəntar/","adv.","一会儿；等一下","Tunggu sebentar, ya.","等一下。"],["telat","/təlat/","adj.","迟到（口语）","Maaf, saya telat.","对不起，我迟到了。"],["cepat","/tʃəpat/","adj.","快；迅速","Kereta ini sangat cepat.","这列火车非常快。"]]},{"name":"六、数字与数量","items":[["nol","/nol/","num.","零","Nomor itu nol.","那个号码是零。"],["satu","/satu/","num.","一","Saya punya satu buku.","我有一本书。"],["dua","/dua/","num.","二","Ada dua orang di sini.","这里有两个人。"],["tiga","/tiɡa/","num.","三","Saya membeli tiga apel.","我买了三个苹果。"],["empat","/əmpat/","num.","四","Kami tinggal empat hari.","我们住四天。"],["lima","/lima/","num.","五","Ada lima kursi.","有五把椅子。"],["enam","/ənam/","num.","六","Saya bangun jam enam.","我六点起床。"],["tujuh","/tudʒuh/","num.","七","Ada tujuh hari dalam seminggu.","一周有七天。"],["delapan","/dəlapan/","num.","八","Dia punya delapan buku.","他有八本书。"],["sembilan","/səmbilan/","num.","九","Toko buka jam sembilan.","商店九点开门。"],["sepuluh","/səpuluh/","num.","十","Saya butuh sepuluh menit.","我需要十分钟。"],["sebelas","/səbəlas/","num.","十一","Kelas mulai jam sebelas.","课十一点开始。"],["dua belas","/dua bəlas/","num.","十二","Ada dua belas bulan dalam setahun.","一年有十二个月。"],["dua puluh","/dua puluh/","num.","二十","Dia berumur dua puluh tahun.","他二十岁。"],["seratus","/səratʊs/","num.","一百","Ada seratus orang di aula.","大厅里有一百人。"],["seribu","/səribu/","num.","一千","Saya bayar seribu rupiah.","我付一千印尼盾。"],["sangat","/saŋat/","adv.","很；非常","Dia sangat rajin.","他很勤奋。"],["terlalu","/tərlalu/","adv.","太；过于","Kopi ini terlalu manis.","这咖啡太甜了。"],["lebih","/ləbih/","adv.","更","Ini lebih murah dari itu.","这个比那个便宜。"],["paling","/paliŋ/","adv.","最","Dia paling tinggi di kelas.","他是班里最高的。"],["cukup","/tʃukup/","adv.","足够；相当","Uangnya cukup untuk seminggu.","钱够用一周。"],["banyak","/banyak/","adj.","多","Banyak orang menunggu di luar.","很多人在外面等。"],["sedikit","/sədikit/","adj.","少；一点","Saya butuh sedikit gula.","我需要一点糖。"],["semua","/səmua/","adj.","所有；全部","Semua kursi sudah penuh.","所有座位都满了。"],["hanya","/hanya/","adv.","只；仅仅","Saya hanya punya satu.","我只有一个。"]]},{"name":"七、形容词与描述","items":[["kecil","/kətʃil/","adj.","小","Anak itu masih kecil.","那孩子还小。"],["panjang","/pandʒaŋ/","adj.","长","Jalan ini panjang sekali.","这条路很长。"],["pendek","/pəndek/","adj.","短","Ceritanya pendek tapi bagus.","故事短但很好。"],["tinggi","/tiŋɡi/","adj.","高","Gedung itu sangat tinggi.","那栋楼很高。"],["rendah","/rəndah/","adj.","低","Harga di sini lebih rendah.","这里的价格更低。"],["baru","/baru/","adj.","新","Saya membeli mobil baru.","我买了新车。"],["lama","/lama/","adj.","旧；久","Kami menunggu lama.","我们等了很久。"],["bagus","/baɡus/","adj.","好；漂亮","Ide kamu bagus.","你的主意很好。"],["jelek","/dʒələk/","adj.","坏；丑","Cuaca hari ini jelek.","今天天气不好。"],["mudah","/mudah/","adj.","容易","Soal ini mudah.","这道题容易。"],["sulit","/sulit/","adj.","难","Bahasa ini sulit diucapkan.","这门语言很难发音。"],["penting","/pəntiŋ/","adj.","重要","Kesehatan lebih penting.","健康更重要。"],["benar","/bənar/","adj.","正确；真的","Jawaban kamu benar.","你的答案正确。"],["salah","/salah/","adj.","错；错误的","Saya salah alamat.","我走错地址了。"],["lambat","/lambat/","adj.","慢","Koneksi internet di sini lambat.","这里的网速很慢。"],["murah","/murah/","adj.","便宜","Makanan di sini murah.","这里的食物便宜。"],["mahal","/mahal/","adj.","贵","Tas itu terlalu mahal.","那个包太贵了。"],["bersih","/bərsih/","adj.","干净","Airnya bersih dan dingin.","水干净又凉。"],["kotor","/kotor/","adj.","脏","Tangan kamu kotor.","你的手很脏。"],["panas","/panas/","adj.","热","Hari ini panas sekali.","今天很热。"],["dingin","/diŋin/","adj.","冷；凉","Angin malam terasa dingin.","晚风很凉。"],["enak","/enak/","adj.","好吃；舒服","Sup ini enak sekali.","这汤很好喝。"],["ramai","/ramai/","adj.","热闹；拥挤","Kota ini sangat ramai.","这座城市很热闹。"],["sibuk","/sibuk/","adj.","忙","Dia sibuk sejak pagi.","他从早上就很忙。"],["senang","/sənaŋ/","adj.","高兴；喜欢","Saya senang bertemu kamu.","很高兴见到你。"]]},{"name":"八、连接词与功能词","items":[["dan","/dan/","conj.","和；与","Saya suka kopi dan teh.","我喜欢咖啡和茶。"],["atau","/atau̯/","conj.","或者","Mau teh atau kopi?","要茶还是咖啡？"],["tapi","/tapi/","conj.","但是","Dia pintar tapi malas.","他聪明但懒。"],["karena","/karəna/","conj.","因为","Saya tinggal di rumah karena hujan.","因为下雨，我待在家里。"],["jadi","/dʒadi/","conj.","所以","Hujan deras, jadi kami tidak pergi.","雨很大，所以我们没去。"],["kalau","/kalau̯/","conj.","如果；要是","Kalau kamu datang, saya tunggu.","如果你来，我就等。"],["udah","/udah/","adv.","已经（口语）","Saya udah makan.","我已经吃了。"],["supaya","/supaja/","conj.","为了；以便","Dia belajar keras supaya lulus.","他努力学习，为了通过考试。"],["nggak","/ŋɡak/","adv.","不；没有（口语）","Saya nggak mau.","我不想要。"],["yang","/jaŋ/","pron.","……的（关系代词）","Orang yang datang itu guru saya.","来的那个人是我的老师。"],["ini","/ini/","pron.","这；这个","Ini buku saya.","这是我的书。"],["itu","/itu/","pron.","那；那个","Itu rumah mereka.","那是他们的家。"],["di","/di/","prep.","在","Kuncinya ada di meja.","钥匙在桌上。"],["ke","/kə/","prep.","到；往","Saya pergi ke pasar.","我去市场。"],["dari","/dari/","prep.","从；来自","Dia datang dari Surabaya.","他从泗水来。"],["untuk","/untuk/","prep.","为了；给","Hadiah ini untuk kamu.","这个礼物给你。"],["dengan","/dəŋan/","prep.","和；用","Saya pergi dengan seorang teman.","我和一位朋友一起去。"],["tanpa","/tanpa/","prep.","没有；不带","Kopi tanpa gula lebih sehat.","不加糖的咖啡更健康。"],["tentang","/təntaŋ/","prep.","关于","Kami berbicara tentang pekerjaan.","我们谈论工作。"],["setelah","/sətəlah/","conj.","在……之后","Setelah makan, kami tidur.","吃完后我们睡觉。"],["sebelum","/səbəlum/","conj.","在……之前","Cuci tangan sebelum makan.","饭前洗手。"],["selama","/səlama/","prep.","在……期间","Selama liburan kami di rumah.","假期期间我们在家。"],["sampai","/sampai̯/","prep.","直到","Toko buka sampai malam.","商店开到晚上。"],["gimana","/ɡimana/","adv.","怎么样（口语）","Gimana kabarmu?","你最近怎么样？"],["bahkan","/bahkan/","adv.","甚至；连","Bahkan anak kecil tahu itu.","连小孩都知道那件事。"]]}],"short":["核心动作","日常生活","人与社会","思考交流","时间变化","数字数量","形容词","连接虚词"],"hl":{"pakai":"memakai"}};
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var DATA = window.__VOCAB__;
+  var KEY = "vocab200.known.words";
+  var LEGACY_WORDS = ["pergi", "datang", "makan", "minum", "tidur", "bangun", "duduk", "berdiri", "jalan", "lari", "lihat", "dengar", "bicara", "bilang", "tahu", "pikir", "mau", "bisa", "buat", "kerja", "belajar", "ambil", "beri", "pakai", "coba", "rumah", "kamar", "pintu", "meja", "kursi", "makanan", "minuman", "air", "nasi", "kopi", "pasar", "toko", "uang", "harga", "baju", "sepatu", "mobil", "motor", "kota", "kampung", "sekolah", "kantor", "warung", "telepon", "jam", "orang", "manusia", "laki-laki", "perempuan", "anak", "ibu", "ayah", "keluarga", "teman", "guru", "murid", "dokter", "polisi", "petani", "masyarakat", "negara", "pemerintah", "rakyat", "warga", "tetangga", "pemimpin", "budaya", "bahasa", "agama", "berita", "kata", "cerita", "tanya", "jawab", "jelaskan", "setuju", "pendapat", "alasan", "masalah", "solusi", "contoh", "arti", "maksud", "percaya", "harap", "ingat", "lupa", "mengerti", "paham", "baca", "tulis", "kabar", "nama", "alamat", "nomor", "hari", "minggu", "bulan", "tahun", "pagi", "siang", "sore", "malam", "sekarang", "nanti", "besok", "kemarin", "sudah", "belum", "pernah", "selalu", "sering", "jarang", "kadang", "mulai", "selesai", "berubah", "berkembang", "tumbuh", "cepat", "sangat", "terlalu", "lebih", "paling", "cukup", "hampir", "hanya", "juga", "masih", "lagi", "banyak", "sedikit", "semua", "beberapa", "setiap", "setengah", "jumlah", "bagian", "persen", "rata-rata", "tambah", "kurang", "penuh", "kosong", "ukuran", "kecil", "panjang", "pendek", "tinggi", "rendah", "baru", "lama", "bagus", "buruk", "mudah", "sulit", "penting", "benar", "salah", "lambat", "murah", "mahal", "bersih", "kotor", "panas", "dingin", "enak", "indah", "sibuk", "senang", "dan", "atau", "tapi", "karena", "jadi", "kalau", "walaupun", "supaya", "bahwa", "yang", "ini", "itu", "di", "ke", "dari", "untuk", "dengan", "tanpa", "tentang", "setelah", "sebelum", "selama", "sampai", "antara", "bahkan"];
+  var groupsHost = document.getElementById("groups");
+  var emptyEl = document.getElementById("empty");
+  var statusEl = document.getElementById("status");
+  var qEl = document.getElementById("q");
+  var chipsEl = document.getElementById("chips");
+  var knownEl = document.getElementById("known");
+  var barEl = document.getElementById("bar");
+  var hideZhBtn = document.getElementById("hideZh");
+  var onlyTodoBtn = document.getElementById("onlyTodo");
+
+  var TOTAL = 0;
+  DATA.themes.forEach(function (t) { TOTAL += t.items.length; });
+
+  /* ---------- 进度存取 ---------- */
+  var known = new Set();
+  try {
+    (JSON.parse(localStorage.getItem(KEY) || "[]") || []).forEach(function (i) {
+      if (i >= 0 && i < TOTAL) known.add(i);
+    });
+  } catch (e) {}
+
+  function saveKnown() {
+    try { localStorage.setItem(KEY, JSON.stringify(Array.from(known))); } catch (e) {}
+  }
+
+  /* 旧版按序号记录掌握；迁移到按单词记录，换词后仍保留未变词的标记 */
+  try {
+    var legacyKnown = JSON.parse(localStorage.getItem("vocab200.known") || "[]");
+    if (legacyKnown.length && !localStorage.getItem(KEY)) {
+      legacyKnown.forEach(function (i) {
+        if (typeof i === "number" && LEGACY_WORDS[i]) known.add(LEGACY_WORDS[i]);
+      });
+      saveKnown();
+    }
+  } catch (e) {}
+
+  /* ---------- 构造 DOM ---------- */
+  var cards = [];   // {el, data, theme, text}
+  var groupEls = [];
+  var idx = 0;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  // 印尼语：优先匹配完整词形；找不到且词根 ≥ 4 字母时，在派生词内部高亮词根
+  function highlight(sentence, w) {
+    var low = sentence.toLowerCase(), wl = w.toLowerCase();
+
+    function exactAt() {
+      var i = low.indexOf(wl);
+      while (i > -1) {
+        var before = low.charAt(i - 1), after = low.charAt(i + wl.length);
+        if ((!before || !/[a-z]/.test(before)) && (!after || !/[a-z]/.test(after))) return i;
+        i = low.indexOf(wl, i + 1);
+      }
+      return -1;
+    }
+
+    var at = exactAt();
+    if (at < 0 && wl.length >= 4) at = low.indexOf(wl);
+    if (at < 0) return esc(sentence);
+
+    var e = esc(sentence);
+    return e.slice(0, at) + "<mark>" + e.slice(at, at + wl.length) + "</mark>" + e.slice(at + wl.length);
+  }
+
+  DATA.themes.forEach(function (theme, ti) {
+    var sec = document.createElement("section");
+    sec.className = "group";
+
+    var h2 = document.createElement("h2");
+    h2.innerHTML = '<span class="gname">' + esc(theme.name) + "</span>" +
+                   '<span class="gcount">' + theme.items.length + " 词</span>";
+    sec.appendChild(h2);
+
+    var grid = document.createElement("div");
+    grid.className = "grid";
+
+    theme.items.forEach(function (it) {
+      var w = it[0], ipa = it[1], pos = it[2], cn = it[3], en = it[4], zh = it[5];
+      var hlw = (DATA.hl && DATA.hl[w]) || w;
+      var art = document.createElement("article");
+      art.className = "card";
+      art.dataset.i = idx;
+      art.dataset.theme = ti;
+      art.innerHTML =
+        '<div class="card-top">' +
+          '<span class="num">' + String(idx + 1).padStart(2, "0") + "</span>" +
+          '<h3 class="word"><button type="button" aria-label="朗读 ' + esc(w) + '">' + esc(w) + "</button></h3>" +
+          '<span class="pos">' + esc(pos) + "</span>" +
+          '<button class="star" type="button" aria-pressed="false" aria-label="标记已掌握">☆</button>' +
+        "</div>" +
+        '<p class="ipa">' + esc(ipa) + "</p>" +
+        '<p class="cn">' + esc(cn) + "</p>" +
+        '<p class="ex">' + highlight(en, hlw) + "</p>" +
+        '<p class="zh">' + esc(zh) + "</p>";
+
+      var rec = {
+        el: art,
+        i: idx,
+        theme: ti,
+        w: w,
+        en: en,
+        text: (w + " " + cn + " " + en + " " + zh + " " + ipa).toLowerCase()
+      };
+      cards.push(rec);
+      grid.appendChild(art);
+      idx++;
+    });
+
+    sec.appendChild(grid);
+    groupsHost.appendChild(sec);
+    groupEls.push({ el: sec, gc: h2.querySelector(".gcount"), total: theme.items.length });
+  });
+
+  // 词表更新后，清理已经不存在的掌握记录
+  var allWords = new Set(cards.map(function (rec) { return rec.w; }));
+  known.forEach(function (w) { if (!allWords.has(w)) known.delete(w); });
+  saveKnown();
+
+  /* ---------- 筛选状态 ---------- */
+  var state = { theme: -1, q: "", onlyTodo: false };
+  var activeKnown = -1;
+
+  function matches(rec) {
+    if (state.theme !== -1 && rec.theme !== state.theme) return false;
+    if (state.onlyTodo && known.has(rec.w)) return false;
+    if (state.q && rec.text.indexOf(state.q) === -1) return false;
+    return true;
+  }
+
+  function update() {
+    var shown = 0, seen = {};
+    cards.forEach(function (rec) {
+      var vis = matches(rec);
+      rec.el.hidden = !vis;
+      if (vis) { shown++; seen[rec.theme] = (seen[rec.theme] || 0) + 1; }
+    });
+    groupEls.forEach(function (g, ti) {
+      g.el.hidden = !seen[ti];
+      var n = seen[ti] || 0;
+      g.gc.textContent = n === g.total ? g.total + " 词" : n + " / " + g.total + " 词";
+    });
+    emptyEl.hidden = shown > 0;
+
+    var filtered = !!state.q || state.onlyTodo || state.theme !== -1;
+    statusEl.hidden = !filtered;
+    statusEl.textContent = filtered ? "找到 " + shown + " 条 · 共 " + TOTAL + " 条" : "";
+    document.title = (state.q || state.onlyTodo || state.theme !== -1)
+      ? "找到 " + shown + " 词 · 印尼语 200 日常口语高频词"
+      : "印尼语 200 日常口语高频词 · 音标 · 例句";
+  }
+
+  /* ---------- 朗读 ---------- */
+  var voice = null, voices = [], noVoiceWarned = false, noTtsWarned = false;
+  var voiceSelect = document.getElementById("voice");
+  var voiceStatus = document.getElementById("voiceStatus");
+  var testVoiceBtn = document.getElementById("testVoice");
+  var VOICE_KEY = "vocab.voice";
+  var manualVoice = "auto";
+  try { manualVoice = localStorage.getItem(VOICE_KEY) || "auto"; } catch (e) {}
+
+  function refreshVoices() {
+    if (!window.speechSynthesis) return;
+    voices = window.speechSynthesis.getVoices() || [];
+  }
+
+  function voiceKey(v) { return v.name + "||" + v.lang; }
+  function findVoice(key) {
+    return voices.filter(function (v) { return voiceKey(v) === key; })[0] || null;
+  }
+  function isIndonesian(v) { return /^id/i.test(v.lang) || /damayanti/i.test(v.name); }
+  function isMalay(v) { return /^ms/i.test(v.lang); }
+
+  function updateVoiceStatus() {
+    if (!voiceStatus) return;
+    if (!window.speechSynthesis) {
+      voiceStatus.textContent = "当前浏览器不支持语音朗读";
+      voiceStatus.className = "voice-status warn";
+      return;
+    }
+    if (!voice) {
+      if (!voices.length) {
+        voiceStatus.textContent = "正在检测系统语音…";
+        voiceStatus.className = "voice-status";
+      } else {
+        voiceStatus.textContent = "未找到印尼语语音，正在用默认语音";
+        voiceStatus.className = "voice-status warn";
+      }
+    } else if (isIndonesian(voice)) {
+      voiceStatus.textContent = "正在使用 " + voice.name + " · " + voice.lang;
+      voiceStatus.className = "voice-status ok";
+    } else if (isMalay(voice)) {
+      voiceStatus.textContent = "正在使用 " + voice.name + " · " + voice.lang + "（马来语，读音自然准确）";
+      voiceStatus.className = "voice-status ok";
+    } else {
+      voiceStatus.textContent = "正在使用 " + voice.name + " · " + voice.lang + "（可能不是印尼语）";
+      voiceStatus.className = "voice-status warn";
+    }
+  }
+
+  function pickVoice() {
+    refreshVoices();
+    if (manualVoice && manualVoice !== "auto") {
+      voice = findVoice(manualVoice);
+    } else {
+      voice = voices.filter(function (v) { return /^ms/i.test(v.lang); })[0] ||
+              voices.filter(function (v) { return /damayanti/i.test(v.name); })[0] ||
+              voices.filter(function (v) { return /^id/i.test(v.lang); })[0] || null;
+    }
+    updateVoiceStatus();
+    return voice;
+  }
+
+  function addVoiceGroup(label, list) {
+    if (!voiceSelect || !list.length) return;
+    var group = document.createElement("optgroup");
+    group.label = label;
+    list.forEach(function (v) {
+      var option = document.createElement("option");
+      option.value = voiceKey(v);
+      option.textContent = v.name + " · " + v.lang + (v.localService ? "" : " · 在线");
+      group.appendChild(option);
+    });
+    voiceSelect.appendChild(group);
+  }
+
+  function populateVoices() {
+    refreshVoices();
+    if (voiceSelect) {
+      voiceSelect.innerHTML = "";
+      var auto = document.createElement("option");
+      auto.value = "auto";
+      auto.textContent = "自动（优先 Amira）";
+      voiceSelect.appendChild(auto);
+      addVoiceGroup("推荐 · 马来语", voices.filter(isMalay));
+      addVoiceGroup("印尼语", voices.filter(isIndonesian));
+      addVoiceGroup("其他语音", voices.filter(function (v) { return !isIndonesian(v) && !isMalay(v); }));
+      var saved = manualVoice !== "auto" ? findVoice(manualVoice) : null;
+      voiceSelect.value = saved ? manualVoice : "auto";
+      if (!saved) manualVoice = "auto";
+    }
+    pickVoice();
+  }
+
+  function toast(msg) {
+    var el = document.createElement("div");
+    el.textContent = msg;
+    el.style.cssText = "position:fixed;left:50%;bottom:22px;transform:translateX(-50%);" +
+      "background:#1b2420;color:#fff;padding:9px 15px;border-radius:999px;font-size:13px;" +
+      "line-height:1.45;z-index:99;opacity:.95;pointer-events:none;transition:opacity .35s;max-width:86vw";
+    document.body.appendChild(el);
+    setTimeout(function () { el.style.opacity = "0"; }, 2400);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2800);
+  }
+
+  if (voiceSelect) {
+    voiceSelect.addEventListener("change", function () {
+      manualVoice = voiceSelect.value;
+      try { localStorage.setItem(VOICE_KEY, manualVoice); } catch (e) {}
+      pickVoice();
+      setTimeout(function () { speak("Selamat pagi, apa kabar?"); }, 80);
+    });
+  }
+  if (testVoiceBtn) {
+    testVoiceBtn.addEventListener("click", function () {
+      speak("Selamat pagi, apa kabar?");
+    });
+  }
+
+  if (window.speechSynthesis) {
+    populateVoices();
+    setTimeout(populateVoices, 400);
+    setTimeout(populateVoices, 1200);
+    window.speechSynthesis.onvoiceschanged = populateVoices;
+  } else {
+    updateVoiceStatus();
+  }
+
+  function speak(text) {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+      if (!noTtsWarned) { noTtsWarned = true; toast("当前浏览器不支持朗读，请用 Safari / Chrome 打开"); }
+      return;
+    }
+    if (!voices.length || (voiceSelect && voiceSelect.options.length <= 1)) populateVoices();
+    pickVoice();
+    if (!voice && !noVoiceWarned) {
+      noVoiceWarned = true;
+      toast("未找到印尼语语音，已改用系统默认语音；可在上方手动选择");
+    }
+
+    var synth = window.speechSynthesis;
+    var u = new SpeechSynthesisUtterance(String(text));
+    u.lang = voice ? voice.lang : "id-ID";
+    u.rate = 0.9;
+    u.volume = 1;
+    if (voice) u.voice = voice;
+
+    if (synth.speaking || synth.pending) {
+      synth.cancel();
+      // iOS / Android：cancel 之后同步 speak 常被丢弃，延后一拍再播
+      setTimeout(function () { synth.speak(u); }, 120);
+    } else {
+      synth.speak(u);
+    }
+    // 个别浏览器会停在 paused 状态
+    setTimeout(function () { if (synth.paused) synth.resume(); }, 60);
+  }
+
+  /* ---------- 进度 ---------- */
+  function paintProgress() {
+    knownEl.innerHTML = "已掌握 <b>" + known.size + "</b>/" + TOTAL;
+    barEl.style.width = (known.size / TOTAL * 100).toFixed(2) + "%";
+  }
+
+  function toggleKnown(rec, force) {
+    var on = typeof force === "boolean" ? force : !known.has(rec.w);
+    if (on) known.add(rec.w); else known.delete(rec.w);
+    rec.el.classList.toggle("done", on);
+    var star = rec.el.querySelector(".star");
+    star.textContent = on ? "★" : "☆";
+    star.setAttribute("aria-pressed", on ? "true" : "false");
+    saveKnown();
+    paintProgress();
+    if (state.onlyTodo) update();
+  }
+
+  /* ---------- 交互 ---------- */
+  cards.forEach(function (rec) {
+    rec.el.addEventListener("click", function (e) {
+      if (e.target.closest(".star") || e.target.closest(".word")) return;
+      if (document.body.classList.contains("hide-zh")) rec.el.classList.toggle("peek");
+    });
+
+    rec.el.querySelector(".word button").addEventListener("click", function (e) {
+      e.stopPropagation();
+      speak(rec.w);
+    });
+    rec.el.querySelector(".ex").addEventListener("click", function (e) {
+      e.stopPropagation();
+      speak(rec.en);
+      rec.el.classList.remove("peek");
+    });
+    rec.el.querySelector(".star").addEventListener("click", function (e) {
+      e.stopPropagation();
+      toggleKnown(rec);
+    });
+  });
+
+  // 恢复已掌握状态
+  cards.forEach(function (rec) { if (known.has(rec.w)) toggleKnown(rec, true); });
+
+  // 分组 chips
+  function buildChips() {
+    var all = [{ label: "全部", v: -1 }];
+    DATA.short.forEach(function (s, i) { all.push({ label: s, v: i }); });
+    all.forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = o.label;
+      b.setAttribute("aria-pressed", o.v === -1 ? "true" : "false");
+      b.addEventListener("click", function () {
+        state.theme = o.v;
+        Array.prototype.forEach.call(chipsEl.children, function (c) {
+          c.setAttribute("aria-pressed", "false");
+        });
+        b.setAttribute("aria-pressed", "true");
+        update();
+      });
+      chipsEl.appendChild(b);
+    });
+  }
+  buildChips();
+
+  // 搜索
+  var timer = null;
+  qEl.addEventListener("input", function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      state.q = qEl.value.trim().toLowerCase();
+      update();
+    }, 90);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var tag = (document.activeElement && document.activeElement.tagName) || "";
+    var typing = tag === "INPUT" || tag === "TEXTAREA";
+    if (e.key === "/" && !typing) {
+      e.preventDefault(); qEl.focus(); qEl.select();
+    } else if (e.key === "Escape") {
+      if (state.q || qEl.value) { qEl.value = ""; state.q = ""; update(); }
+      qEl.blur();
+    }
+  });
+
+  hideZhBtn.addEventListener("click", function () {
+    var on = document.body.classList.toggle("hide-zh");
+    hideZhBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (!on) {
+      cards.forEach(function (rec) { rec.el.classList.remove("peek"); });
+    }
+  });
+
+  onlyTodoBtn.addEventListener("click", function () {
+    state.onlyTodo = !state.onlyTodo;
+    onlyTodoBtn.setAttribute("aria-pressed", state.onlyTodo ? "true" : "false");
+    update();
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    if (!window.confirm("清空本机记录的掌握进度？")) return;
+    known.clear();
+    saveKnown();
+    cards.forEach(function (rec) {
+      rec.el.classList.remove("done");
+      var star = rec.el.querySelector(".star");
+      star.textContent = "☆";
+      star.setAttribute("aria-pressed", "false");
+    });
+    paintProgress();
+    update();
+  });
+
+  paintProgress();
+  update();
+})();
+</script>
+</body>
+</html>

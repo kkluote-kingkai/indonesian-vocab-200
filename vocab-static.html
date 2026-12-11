@@ -1,0 +1,1871 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>印尼语 200 日常口语高频词 · 静态版</title>
+<style>
+  :root{
+    --paper:#f6f2ea;
+    --card:#fffdf8;
+    --ink:#1b2420;
+    --muted:#6f766f;
+    --line:#e3dccd;
+    --accent:#126a5c;
+    --accent-2:#0e5649;
+    --amber:#c08324;
+    --serif:Georgia,"Iowan Old Style","Times New Roman","Songti SC",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;
+  }
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  button{font-family:inherit}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(560px 280px at 88% 8%,rgba(33,122,105,.38),transparent 70%),
+      linear-gradient(175deg,#13241f 0%,#0d1a17 100%);
+    color:#f4efe4;padding:56px 0 40px;
+  }
+  .eyebrow{margin:0 0 16px;font-size:11px;letter-spacing:.24em;color:#93b3a8;text-transform:uppercase}
+  h1{
+    margin:0 0 14px;font-family:var(--serif);font-weight:600;letter-spacing:.01em;
+    font-size:clamp(30px,4.4vw,44px);line-height:1.16;
+  }
+  .lede{margin:0;max-width:54ch;color:#c3cfc7;font-size:14.5px}
+  .lede b{color:#fff;font-weight:600}
+  .nw{white-space:nowrap}
+  .stats{
+    display:flex;flex-wrap:wrap;gap:34px;list-style:none;margin:30px 0 0;padding:20px 0 0;
+    border-top:1px solid rgba(255,255,255,.13);
+  }
+  .stats b{display:block;font-family:var(--serif);font-size:23px;color:#fff;font-weight:600}
+  .stats span{font-size:11.5px;letter-spacing:.08em;color:#93b3a8}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(246,242,234,.94);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 6px 18px rgba(20,25,20,.05);
+  }
+  .bar{display:flex;align-items:center;gap:14px;padding:11px 24px 8px;flex-wrap:wrap}
+  .search{position:relative;flex:1 1 240px;max-width:360px}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:#8b908a;fill:none;stroke-width:1.8}
+  .search input{
+    width:100%;padding:8px 12px 8px 33px;font-size:13px;color:var(--ink);
+    background:#fffdf8;border:1px solid var(--line);border-radius:8px;outline:none;
+  }
+  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(18,106,92,.13)}
+  .search input::placeholder{color:#9aa09a}
+
+  .chips-wrap{padding:0 24px 10px;overflow:hidden}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;cursor:pointer;white-space:nowrap;
+    border:1px solid var(--line);background:#fffdf8;color:#4d544e;
+    font-size:12.5px;padding:6px 11px;border-radius:999px;transition:.15s;
+  }
+  .chip:hover{border-color:#c9c0ae;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .btn{
+    cursor:pointer;font-size:12.5px;padding:6px 11px;border-radius:999px;
+    border:1px solid var(--line);background:#fffdf8;color:#4d544e;transition:.15s;
+  }
+  .btn:hover{border-color:#c9c0ae}
+  .btn[aria-pressed="true"]{background:#e8f0ec;border-color:#a9c4b9;color:var(--accent-2)}
+  .known{
+    font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;
+    margin-left:4px;white-space:nowrap;
+  }
+  .known b{color:var(--accent);font-weight:600}
+  .progress{height:3px;background:#e8e1d3}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#41a48d);transition:width .35s ease}
+
+  /* ---------- voice ---------- */
+  .voice-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 24px 10px}
+  .voice-label{font-size:12px;color:var(--muted);white-space:nowrap}
+  .voice-row select{max-width:320px;padding:5px 8px;font-size:12px;color:var(--ink);background:#fffdf8;border:1px solid var(--line);border-radius:6px;outline:none}
+  .voice-row select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(18,106,92,.13)}
+  .voice-status{font-size:12px;color:var(--muted);line-height:1.4}
+  .voice-status.ok{color:var(--accent)}
+  .voice-status.warn{color:var(--amber)}
+
+  /* ---------- main ---------- */
+  main{padding:30px 0 72px}
+  .hint{
+    margin:0 0 26px;font-size:12.5px;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;
+  }
+  .hint kbd{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
+    padding:1px 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;
+    background:#fffdf8;color:#555c56;
+  }
+  .status{
+    margin:-14px 0 22px;font-size:12.5px;color:var(--accent-2);
+    font-variant-numeric:tabular-nums;
+  }
+  .empty{
+    margin:40px 0;padding:34px;text-align:center;color:var(--muted);font-size:13.5px;
+    border:1px dashed #d6cdbc;border-radius:12px;background:#faf7f0;
+  }
+  .group{margin:0 0 40px;scroll-margin-top:100px}
+  .group[hidden]{display:none}
+  .group h2{
+    display:flex;align-items:baseline;gap:10px;margin:0 0 14px;padding-left:12px;
+    border-left:3px solid var(--accent);font-size:15px;font-weight:600;letter-spacing:.02em;
+  }
+  .gcount{font-weight:400;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(322px,1fr));gap:14px}
+  .group[hidden]+.group{margin-top:0}
+
+  /* ---------- card ---------- */
+  .card{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:11px;
+    padding:13px 15px 12px;transition:border-color .15s,box-shadow .15s,opacity .2s;
+    break-inside:avoid;
+  }
+  .card:hover{border-color:#cfc5b1;box-shadow:0 3px 14px rgba(40,35,25,.06)}
+  .card.done{background:#f2f6f1;border-color:#d6e2d8}
+  .card.done .word{color:#5a6b60}
+  .card-top{display:flex;align-items:baseline;gap:8px;min-height:24px}
+  .num{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;
+    color:#b0a795;letter-spacing:.04em;min-width:22px;
+  }
+  .word{
+    margin:0;font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.005em;
+    line-height:1.25;
+  }
+  .word button{
+    all:unset;cursor:pointer;border-radius:3px;
+  }
+  .word button:hover{color:var(--accent);box-shadow:inset 0 -1px 0 rgba(18,106,92,.45)}
+  .word button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .pos{font-family:var(--serif);font-style:italic;font-size:12.5px;color:#8a6a3c}
+  .star{
+    margin-left:auto;flex:0 0 auto;cursor:pointer;border:0;background:none;padding:0 2px;
+    font-size:16px;line-height:1;color:#cdc4b2;transition:transform .12s,color .15s;
+  }
+  .star:hover{transform:scale(1.15);color:var(--amber)}
+  .star.on{color:var(--amber)}
+  .ipa{
+    margin:3px 0 0;font-size:14px;color:var(--accent);
+    font-family:"Charis SIL","Doulos SIL","Lucida Grande",Arial,"Helvetica Neue",sans-serif;
+    letter-spacing:.015em;
+  }
+  .cn{margin:7px 0 0;font-size:13.5px;color:#39413c}
+  .ex{
+    margin:9px 0 0;font-family:var(--serif);font-size:14px;line-height:1.58;color:#232a27;
+  }
+  .ex mark{
+    background:linear-gradient(transparent 56%,#ffe3a3 56%);
+    color:inherit;padding:0 1px;border-radius:2px;
+  }
+  .zh{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+
+  /* 隐藏中文自测：模糊，悬停或轻点卡片查看 */
+  body.hide-zh .cn,body.hide-zh .zh{filter:blur(5.5px);transition:filter .18s;cursor:pointer}
+  body.hide-zh .card:hover .cn,body.hide-zh .card:hover .zh,
+  body.hide-zh .card.peek .cn,body.hide-zh .card.peek .zh{filter:none}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);background:#f1ece1;padding:34px 0 46px}
+  footer h2{margin:0 0 12px;font-size:13px;letter-spacing:.06em;color:#4d544e}
+  footer p{margin:0 0 8px;font-size:12.5px;color:var(--muted);max-width:78ch}
+  footer .reset{
+    margin-top:14px;font-size:12px;color:#8a8272;background:none;border:0;padding:0;
+    text-decoration:underline dotted;cursor:pointer;
+  }
+  footer .reset:hover{color:#5b5344}
+  a{color:var(--accent)}
+
+  @media (max-width:760px){
+    .hero{padding:40px 0 30px}
+    .wrap{padding:0 16px}
+    .bar{padding:10px 16px 6px;gap:10px}
+    .search{max-width:none;flex:1 1 100%}
+    .chips-wrap{padding:0 16px 10px}
+    .voice-row{padding:0 16px 10px}
+    .voice-row select{max-width:100%;flex:1 1 180px}
+    .actions{flex:1 1 100%;justify-content:flex-start}
+    .known{margin-left:auto}
+    .grid{grid-template-columns:1fr;gap:12px}
+    main{padding-top:22px}
+    .hint{font-size:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    body{background:#fff}
+    .hero{background:#fff;color:#000;padding:0 0 14px;border-bottom:1px solid #bbb}
+    .hero .lede,.stats,.eyebrow{display:none}
+    h1{font-size:22px;color:#000}
+    .toolbar,.hint,.empty,.star,footer .reset{display:none}
+    body.hide-zh .cn,body.hide-zh .zh{filter:none}
+    main{padding:14px 0 0}
+    .group{margin-bottom:18px}
+    .grid{grid-template-columns:1fr 1fr;gap:8px}
+    .card{box-shadow:none;border-color:#ccc;padding:8px 10px}
+    .card.done{background:#fff}
+    .group h2{break-after:avoid}
+    .word{font-size:15px}
+    .ex{font-size:11.5px}
+  }
+
+  .notice{max-width:1140px;margin:16px auto 0;padding:10px 14px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Kosakata · 200 kata · static</p>
+    <h1>印尼语 200 日常口语高频词</h1>
+    <p class="lede">静态版：8 组 × 25 词，含国际音标、词性、释义、例句与译文。可直接在“预览”里查看和打印。</p>
+    <ul class="stats">
+      <li><b>200</b><span>词条</span></li>
+      <li><b>8</b><span>场景分组</span></li>
+      <li><b>200</b><span>条例句</span></li>
+      <li><b>/IPA/</b><span>国际音标</span></li>
+    </ul>
+  </div>
+</header>
+<div class="wrap"><p class="notice">这是<strong>静态版</strong>，无需 JavaScript：搜索、筛选、朗读和掌握进度请改用浏览器打开原文件 <code>印尼语200高频词汇.html</code>。</p></div>
+<main class="wrap">
+<section class="group"><h2><span class="gname">一、核心动作</span><span class="gcount">25 词</span></h2><div class="grid">
+<article class="card"><div class="card-top">
+<span class="num">01</span><h3 class="word">pergi</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/pərɡi/</p>
+<p class="cn">去</p>
+<p class="ex">Saya pergi ke kantor setiap pagi.</p>
+<p class="zh">我每天早上都去办公室。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">02</span><h3 class="word">datang</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/dataŋ/</p>
+<p class="cn">来</p>
+<p class="ex">Dia datang terlambat kemarin.</p>
+<p class="zh">他昨天来晚了。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">03</span><h3 class="word">makan</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/makan/</p>
+<p class="cn">吃</p>
+<p class="ex">Kami makan nasi goreng malam ini.</p>
+<p class="zh">我们今晚吃炒饭。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">04</span><h3 class="word">minum</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/minum/</p>
+<p class="cn">喝</p>
+<p class="ex">Saya minum kopi tanpa gula.</p>
+<p class="zh">我喝不加糖的咖啡。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">05</span><h3 class="word">tidur</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/tidur/</p>
+<p class="cn">睡觉</p>
+<p class="ex">Anak itu tidur lebih awal.</p>
+<p class="zh">那个孩子睡得比较早。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">06</span><h3 class="word">bangun</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/baŋun/</p>
+<p class="cn">起床；建造</p>
+<p class="ex">Saya bangun pukul lima pagi.</p>
+<p class="zh">我早上五点起床。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">07</span><h3 class="word">duduk</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/duduk/</p>
+<p class="cn">坐</p>
+<p class="ex">Silakan duduk di sini.</p>
+<p class="zh">请坐这里。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">08</span><h3 class="word">berdiri</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/bərdiri/</p>
+<p class="cn">站；站立</p>
+<p class="ex">Dia berdiri di depan pintu.</p>
+<p class="zh">他站在门口。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">09</span><h3 class="word">jalan</h3><span class="pos">v./n.</span>
+</div>
+<p class="ipa">/dʒalan/</p>
+<p class="cn">走；路</p>
+<p class="ex">Kami berjalan kaki ke pasar.</p>
+<p class="zh">我们走路去市场。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">10</span><h3 class="word">lari</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/lari/</p>
+<p class="cn">跑</p>
+<p class="ex">Dia berlari cepat sekali.</p>
+<p class="zh">他跑得很快。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">11</span><h3 class="word">lihat</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/lihat/</p>
+<p class="cn">看；看见</p>
+<p class="ex">Lihat gambar ini dengan hati-hati.</p>
+<p class="zh">仔细看这张图。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">12</span><h3 class="word">dengar</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/dəŋar/</p>
+<p class="cn">听；听见</p>
+<p class="ex">Saya mendengar suara hujan.</p>
+<p class="zh">我听到雨声。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">13</span><h3 class="word">bicara</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/bitʃara/</p>
+<p class="cn">说话；谈话</p>
+<p class="ex">Kami berbicara tentang rencana itu.</p>
+<p class="zh">我们谈论那个计划。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">14</span><h3 class="word">bilang</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/bilaŋ/</p>
+<p class="cn">说（口语）</p>
+<p class="ex">Dia bilang bahwa dia sibuk.</p>
+<p class="zh">他说他很忙。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">15</span><h3 class="word">tahu</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/tahu/</p>
+<p class="cn">知道</p>
+<p class="ex">Saya tidak tahu jawabannya.</p>
+<p class="zh">我不知道答案。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">16</span><h3 class="word">pikir</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/pikir/</p>
+<p class="cn">想；思考</p>
+<p class="ex">Saya pikir dia benar.</p>
+<p class="zh">我觉得他是对的。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">17</span><h3 class="word">mau</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/mau̯/</p>
+<p class="cn">想要</p>
+<p class="ex">Kamu mau pergi sekarang?</p>
+<p class="zh">你现在想去吗？</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">18</span><h3 class="word">bisa</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/bisa/</p>
+<p class="cn">能；会</p>
+<p class="ex">Dia bisa berbahasa Mandarin.</p>
+<p class="zh">他会说中文。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">19</span><h3 class="word">buat</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/buat/</p>
+<p class="cn">做；制作</p>
+<p class="ex">Ibu membuat kue untuk tamu.</p>
+<p class="zh">妈妈为客人做蛋糕。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">20</span><h3 class="word">kerja</h3><span class="pos">v./n.</span>
+</div>
+<p class="ipa">/kərdʒa/</p>
+<p class="cn">工作</p>
+<p class="ex">Ayah bekerja di bank.</p>
+<p class="zh">爸爸在银行工作。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">21</span><h3 class="word">belajar</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/bəladʒar/</p>
+<p class="cn">学习</p>
+<p class="ex">Saya belajar bahasa Indonesia.</p>
+<p class="zh">我在学印尼语。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">22</span><h3 class="word">ambil</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/ambil/</p>
+<p class="cn">拿；取</p>
+<p class="ex">Tolong ambil buku itu.</p>
+<p class="zh">请把那本书拿来。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">23</span><h3 class="word">beri</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/bəri/</p>
+<p class="cn">给</p>
+<p class="ex">Dia memberi saya hadiah kecil.</p>
+<p class="zh">他送了我一件小礼物。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">24</span><h3 class="word">pakai</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/pakai̯/</p>
+<p class="cn">用；穿</p>
+<p class="ex">Jangan memakai sepatu di dalam rumah.</p>
+<p class="zh">别在屋里穿鞋。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">25</span><h3 class="word">coba</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/tʃoba/</p>
+<p class="cn">试；尝试</p>
+<p class="ex">Coba lagi besok pagi.</p>
+<p class="zh">明天早上再试一次。</p>
+</article>
+</div></section>
+<section class="group"><h2><span class="gname">二、日常生活</span><span class="gcount">25 词</span></h2><div class="grid">
+<article class="card"><div class="card-top">
+<span class="num">26</span><h3 class="word">rumah</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/rumah/</p>
+<p class="cn">家；房子</p>
+<p class="ex">Rumah mereka dekat sungai.</p>
+<p class="zh">他们的家靠近河边。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">27</span><h3 class="word">kamar</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/kamar/</p>
+<p class="cn">房间</p>
+<p class="ex">Kamar ini bersih dan terang.</p>
+<p class="zh">这个房间干净明亮。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">28</span><h3 class="word">pintu</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/pintu/</p>
+<p class="cn">门</p>
+<p class="ex">Tolong tutup pintu itu.</p>
+<p class="zh">请关上那扇门。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">29</span><h3 class="word">meja</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/medʒa/</p>
+<p class="cn">桌子</p>
+<p class="ex">Buku itu ada di atas meja.</p>
+<p class="zh">那本书在桌上。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">30</span><h3 class="word">kursi</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/kursi/</p>
+<p class="cn">椅子</p>
+<p class="ex">Kursi ini terlalu rendah.</p>
+<p class="zh">这把椅子太低了。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">31</span><h3 class="word">makanan</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/makanan/</p>
+<p class="cn">食物</p>
+<p class="ex">Makanan rumah sakit cukup enak.</p>
+<p class="zh">医院的食物还不错。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">32</span><h3 class="word">minuman</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/minuman/</p>
+<p class="cn">饮料</p>
+<p class="ex">Minuman dingin lebih segar.</p>
+<p class="zh">冷饮更清爽。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">33</span><h3 class="word">air</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/air/</p>
+<p class="cn">水</p>
+<p class="ex">Air di sungai itu jernih.</p>
+<p class="zh">那条河的水很清澈。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">34</span><h3 class="word">nasi</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/nasi/</p>
+<p class="cn">米饭</p>
+<p class="ex">Saya makan nasi dua kali sehari.</p>
+<p class="zh">我一天吃两顿米饭。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">35</span><h3 class="word">kopi</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/kopi/</p>
+<p class="cn">咖啡</p>
+<p class="ex">Kopi ini terlalu pahit.</p>
+<p class="zh">这咖啡太苦了。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">36</span><h3 class="word">pasar</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/pasar/</p>
+<p class="cn">市场</p>
+<p class="ex">Pasar itu buka pagi hari.</p>
+<p class="zh">那个市场早上开门。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">37</span><h3 class="word">toko</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/toko/</p>
+<p class="cn">商店</p>
+<p class="ex">Toko itu menjual sepatu.</p>
+<p class="zh">那家店卖鞋。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">38</span><h3 class="word">uang</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/uaŋ/</p>
+<p class="cn">钱</p>
+<p class="ex">Uang saya sudah habis.</p>
+<p class="zh">我的钱已经花完了。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">39</span><h3 class="word">harga</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/harɡa/</p>
+<p class="cn">价格</p>
+<p class="ex">Harga beras naik lagi.</p>
+<p class="zh">米价又涨了。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">40</span><h3 class="word">baju</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/badʒu/</p>
+<p class="cn">衣服</p>
+<p class="ex">Baju ini bagus tapi mahal.</p>
+<p class="zh">这件衣服好看但很贵。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">41</span><h3 class="word">sepatu</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/səpatu/</p>
+<p class="cn">鞋</p>
+<p class="ex">Sepatu baru saya kotor.</p>
+<p class="zh">我的新鞋脏了。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">42</span><h3 class="word">mobil</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/mobil/</p>
+<p class="cn">汽车</p>
+<p class="ex">Mobil itu berwarna merah.</p>
+<p class="zh">那辆车是红色的。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">43</span><h3 class="word">motor</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/motor/</p>
+<p class="cn">摩托车</p>
+<p class="ex">Dia pergi ke kantor naik motor.</p>
+<p class="zh">他骑摩托车去上班。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">44</span><h3 class="word">kota</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/kota/</p>
+<p class="cn">城市</p>
+<p class="ex">Kota ini sangat ramai.</p>
+<p class="zh">这座城市很热闹。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">45</span><h3 class="word">kampung</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/kampuŋ/</p>
+<p class="cn">村庄；乡下</p>
+<p class="ex">Kakek tinggal di kampung.</p>
+<p class="zh">祖父住在乡下。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">46</span><h3 class="word">sekolah</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/səkolah/</p>
+<p class="cn">学校</p>
+<p class="ex">Sekolah kami mulai pukul tujuh.</p>
+<p class="zh">我们学校七点开始上课。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">47</span><h3 class="word">kantor</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/kantor/</p>
+<p class="cn">办公室</p>
+<p class="ex">Kantor saya dekat stasiun.</p>
+<p class="zh">我的办公室靠近车站。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">48</span><h3 class="word">warung</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/waruŋ/</p>
+<p class="cn">小食摊；小店</p>
+<p class="ex">Kami sarapan di warung dekat rumah.</p>
+<p class="zh">我们在家附近的小店吃早饭。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">49</span><h3 class="word">telepon</h3><span class="pos">n./v.</span>
+</div>
+<p class="ipa">/telepon/</p>
+<p class="cn">电话；打电话</p>
+<p class="ex">Telepon saya berbunyi terus.</p>
+<p class="zh">我的电话一直响。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">50</span><h3 class="word">jam</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/dʒam/</p>
+<p class="cn">小时；钟表</p>
+<p class="ex">Sekarang jam delapan pagi.</p>
+<p class="zh">现在是早上八点。</p>
+</article>
+</div></section>
+<section class="group"><h2><span class="gname">三、人与社会</span><span class="gcount">25 词</span></h2><div class="grid">
+<article class="card"><div class="card-top">
+<span class="num">51</span><h3 class="word">orang</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/oraŋ/</p>
+<p class="cn">人</p>
+<p class="ex">Ada banyak orang di pasar.</p>
+<p class="zh">市场上人很多。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">52</span><h3 class="word">adik</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/adik/</p>
+<p class="cn">弟弟；妹妹</p>
+<p class="ex">Adik saya masih sekolah.</p>
+<p class="zh">我弟弟（妹妹）还在上学。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">53</span><h3 class="word">laki-laki</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/lakilaki/</p>
+<p class="cn">男人</p>
+<p class="ex">Laki-laki itu guru bahasa.</p>
+<p class="zh">那个男人是语言老师。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">54</span><h3 class="word">perempuan</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/pərəmpuan/</p>
+<p class="cn">女人</p>
+<p class="ex">Perempuan itu dokter hewan.</p>
+<p class="zh">那位女士是兽医。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">55</span><h3 class="word">anak</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/anak/</p>
+<p class="cn">孩子</p>
+<p class="ex">Anak-anak bermain di halaman.</p>
+<p class="zh">孩子们在院子里玩。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">56</span><h3 class="word">ibu</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/ibu/</p>
+<p class="cn">母亲；妈妈</p>
+<p class="ex">Ibu sedang memasak.</p>
+<p class="zh">妈妈正在做饭。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">57</span><h3 class="word">ayah</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/ayah/</p>
+<p class="cn">父亲；爸爸</p>
+<p class="ex">Ayah membaca koran setiap pagi.</p>
+<p class="zh">爸爸每天早上看报纸。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">58</span><h3 class="word">keluarga</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/kəluarɡa/</p>
+<p class="cn">家庭</p>
+<p class="ex">Keluarga kami tinggal di Bandung.</p>
+<p class="zh">我们家住在万隆。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">59</span><h3 class="word">teman</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/təman/</p>
+<p class="cn">朋友</p>
+<p class="ex">Teman saya dari Jepang.</p>
+<p class="zh">我的朋友来自日本。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">60</span><h3 class="word">guru</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/ɡuru/</p>
+<p class="cn">老师</p>
+<p class="ex">Guru itu menjelaskan dengan sabar.</p>
+<p class="zh">那位老师耐心地讲解。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">61</span><h3 class="word">murid</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/murid/</p>
+<p class="cn">学生</p>
+<p class="ex">Murid-murid berbaris di halaman.</p>
+<p class="zh">学生们在院子里排队。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">62</span><h3 class="word">dokter</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/doktər/</p>
+<p class="cn">医生</p>
+<p class="ex">Dokter menyarankan saya istirahat.</p>
+<p class="zh">医生建议我休息。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">63</span><h3 class="word">polisi</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/polisi/</p>
+<p class="cn">警察</p>
+<p class="ex">Polisi mengatur lalu lintas.</p>
+<p class="zh">警察在指挥交通。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">64</span><h3 class="word">ojek</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/odʒek/</p>
+<p class="cn">摩托出租</p>
+<p class="ex">Saya naik ojek ke kantor.</p>
+<p class="zh">我坐摩托出租去办公室。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">65</span><h3 class="word">teman kerja</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/təman kərdʒa/</p>
+<p class="cn">同事</p>
+<p class="ex">Teman kerja saya ramah.</p>
+<p class="zh">我的同事很友好。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">66</span><h3 class="word">turis</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/turis/</p>
+<p class="cn">游客</p>
+<p class="ex">Banyak turis datang ke Bali.</p>
+<p class="zh">很多游客来巴厘岛。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">67</span><h3 class="word">satpam</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/satpam/</p>
+<p class="cn">保安</p>
+<p class="ex">Satpam itu membantu kami.</p>
+<p class="zh">那位保安帮了我们。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">68</span><h3 class="word">tamu</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/tamu/</p>
+<p class="cn">客人</p>
+<p class="ex">Ada tamu di rumah.</p>
+<p class="zh">家里有客人。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">69</span><h3 class="word">warga</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/warɡa/</p>
+<p class="cn">居民；公民</p>
+<p class="ex">Warga bergotong royong membersihkan kali.</p>
+<p class="zh">居民们一起清理河道。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">70</span><h3 class="word">tetangga</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/tətaŋɡa/</p>
+<p class="cn">邻居</p>
+<p class="ex">Tetangga kami sangat ramah.</p>
+<p class="zh">我们的邻居很友善。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">71</span><h3 class="word">atasan</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/atasan/</p>
+<p class="cn">上司；老板</p>
+<p class="ex">Atasan saya baik.</p>
+<p class="zh">我老板人很好。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">72</span><h3 class="word">acara</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/atʃara/</p>
+<p class="cn">活动；节目</p>
+<p class="ex">Acara itu mulai jam tujuh.</p>
+<p class="zh">活动七点开始。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">73</span><h3 class="word">bahasa</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/bahasa/</p>
+<p class="cn">语言</p>
+<p class="ex">Bahasa Indonesia mudah dipelajari.</p>
+<p class="zh">印尼语不难学。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">74</span><h3 class="word">doa</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/doa/</p>
+<p class="cn">祈祷</p>
+<p class="ex">Jangan lupa doa.</p>
+<p class="zh">别忘了祈祷。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">75</span><h3 class="word">berita</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/bərita/</p>
+<p class="cn">新闻</p>
+<p class="ex">Berita itu belum pasti.</p>
+<p class="zh">那条新闻还不确定。</p>
+</article>
+</div></section>
+<section class="group"><h2><span class="gname">四、思考与交流</span><span class="gcount">25 词</span></h2><div class="grid">
+<article class="card"><div class="card-top">
+<span class="num">76</span><h3 class="word">kata</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/kata/</p>
+<p class="cn">词；话</p>
+<p class="ex">Kata itu sulit dieja.</p>
+<p class="zh">那个词很难拼写。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">77</span><h3 class="word">cerita</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/tʃərita/</p>
+<p class="cn">故事</p>
+<p class="ex">Cerita itu sangat menarik.</p>
+<p class="zh">那个故事很有趣。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">78</span><h3 class="word">tanya</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/tanja/</p>
+<p class="cn">问</p>
+<p class="ex">Dia bertanya tentang alamat saya.</p>
+<p class="zh">他问了我的地址。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">79</span><h3 class="word">jawab</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/dʒawab/</p>
+<p class="cn">回答</p>
+<p class="ex">Tolong jawab pertanyaan ini.</p>
+<p class="zh">请回答这个问题。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">80</span><h3 class="word">jelaskan</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/dʒəlaskan/</p>
+<p class="cn">解释</p>
+<p class="ex">Guru menjelaskan rumus itu.</p>
+<p class="zh">老师解释了那个公式。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">81</span><h3 class="word">setuju</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/sətudʒu/</p>
+<p class="cn">同意</p>
+<p class="ex">Saya setuju dengan pendapat Anda.</p>
+<p class="zh">我同意您的看法。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">82</span><h3 class="word">ngobrol</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/ŋobrol/</p>
+<p class="cn">聊天（口语）</p>
+<p class="ex">Kita ngobrol di kafe.</p>
+<p class="zh">我们在咖啡馆聊天。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">83</span><h3 class="word">alasan</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/alasan/</p>
+<p class="cn">理由</p>
+<p class="ex">Apa alasan kamu datang terlambat?</p>
+<p class="zh">你迟到的理由是什么？</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">84</span><h3 class="word">masalah</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/masalah/</p>
+<p class="cn">问题；麻烦</p>
+<p class="ex">Masalah ini butuh solusi cepat.</p>
+<p class="zh">这个问题需要快速解决。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">85</span><h3 class="word">janji</h3><span class="pos">n./v.</span>
+</div>
+<p class="ipa">/dʒandʒi/</p>
+<p class="cn">约定；承诺</p>
+<p class="ex">Jangan lupa janji kita.</p>
+<p class="zh">别忘了我们的约定。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">86</span><h3 class="word">bohong</h3><span class="pos">v./adj.</span>
+</div>
+<p class="ipa">/bohoŋ/</p>
+<p class="cn">撒谎；假的</p>
+<p class="ex">Jangan bohong.</p>
+<p class="zh">别撒谎。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">87</span><h3 class="word">arti</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/arti/</p>
+<p class="cn">意思；含义</p>
+<p class="ex">Apa arti kata ini?</p>
+<p class="zh">这个词是什么意思？</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">88</span><h3 class="word">maksud</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/maksud/</p>
+<p class="cn">意图；意思</p>
+<p class="ex">Apa maksud kalimat itu?</p>
+<p class="zh">那句话是什么意思？</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">89</span><h3 class="word">percaya</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/pərtʃaja/</p>
+<p class="cn">相信</p>
+<p class="ex">Saya percaya padamu.</p>
+<p class="zh">我相信你。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">90</span><h3 class="word">semoga</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/səmoɡa/</p>
+<p class="cn">希望；但愿</p>
+<p class="ex">Semoga kamu cepat sembuh.</p>
+<p class="zh">希望你早日康复。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">91</span><h3 class="word">ingat</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/iŋat/</p>
+<p class="cn">记得</p>
+<p class="ex">Saya ingat nama guru itu.</p>
+<p class="zh">我记得那位老师的名字。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">92</span><h3 class="word">lupa</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/lupa/</p>
+<p class="cn">忘记</p>
+<p class="ex">Jangan lupa bawa payung.</p>
+<p class="zh">别忘了带伞。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">93</span><h3 class="word">mengerti</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/məŋərti/</p>
+<p class="cn">明白；懂</p>
+<p class="ex">Saya mengerti penjelasan Anda.</p>
+<p class="zh">我明白您的解释。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">94</span><h3 class="word">ngerti</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/ŋərti/</p>
+<p class="cn">明白（口语）</p>
+<p class="ex">Saya ngerti.</p>
+<p class="zh">我明白。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">95</span><h3 class="word">baca</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/batʃa/</p>
+<p class="cn">读</p>
+<p class="ex">Saya membaca buku itu semalam.</p>
+<p class="zh">我昨晚读了那本书。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">96</span><h3 class="word">tulis</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/tulis/</p>
+<p class="cn">写</p>
+<p class="ex">Tulis nama Anda di sini.</p>
+<p class="zh">在这里写下你的名字。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">97</span><h3 class="word">kabar</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/kabar/</p>
+<p class="cn">消息；近况</p>
+<p class="ex">Apa kabar hari ini?</p>
+<p class="zh">今天过得怎么样？</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">98</span><h3 class="word">nama</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/nama/</p>
+<p class="cn">名字</p>
+<p class="ex">Nama saya Sari.</p>
+<p class="zh">我叫莎丽。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">99</span><h3 class="word">alamat</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/alamat/</p>
+<p class="cn">地址</p>
+<p class="ex">Alamat rumahnya di mana?</p>
+<p class="zh">他家的地址在哪儿？</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">100</span><h3 class="word">nomor</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/nomor/</p>
+<p class="cn">号码</p>
+<p class="ex">Nomor telepon saya baru.</p>
+<p class="zh">我的电话号码是新的。</p>
+</article>
+</div></section>
+<section class="group"><h2><span class="gname">五、时间与变化</span><span class="gcount">25 词</span></h2><div class="grid">
+<article class="card"><div class="card-top">
+<span class="num">101</span><h3 class="word">hari</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/hari/</p>
+<p class="cn">天；日子</p>
+<p class="ex">Hari ini cuaca cerah.</p>
+<p class="zh">今天天气晴朗。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">102</span><h3 class="word">minggu</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/miŋɡu/</p>
+<p class="cn">星期；周</p>
+<p class="ex">Kami bertemu setiap minggu.</p>
+<p class="zh">我们每周见面。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">103</span><h3 class="word">bulan</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/bulan/</p>
+<p class="cn">月；月亮</p>
+<p class="ex">Bulan depan saya pindah.</p>
+<p class="zh">下个月我搬家。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">104</span><h3 class="word">tahun</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/tahun/</p>
+<p class="cn">年</p>
+<p class="ex">Tahun ini panen bagus.</p>
+<p class="zh">今年收成不错。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">105</span><h3 class="word">pagi</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/paɡi/</p>
+<p class="cn">早上</p>
+<p class="ex">Pagi itu masih gelap.</p>
+<p class="zh">那天早上还很黑。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">106</span><h3 class="word">siang</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/siaŋ/</p>
+<p class="cn">中午；白天</p>
+<p class="ex">Siang ini panas sekali.</p>
+<p class="zh">今天中午很热。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">107</span><h3 class="word">sore</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/sore/</p>
+<p class="cn">傍晚</p>
+<p class="ex">Sore hari kami jalan-jalan.</p>
+<p class="zh">傍晚我们散步。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">108</span><h3 class="word">malam</h3><span class="pos">n.</span>
+</div>
+<p class="ipa">/malam/</p>
+<p class="cn">夜晚</p>
+<p class="ex">Malam ini bintangnya terang.</p>
+<p class="zh">今晚星星很亮。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">109</span><h3 class="word">sekarang</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/səkaraŋ/</p>
+<p class="cn">现在</p>
+<p class="ex">Sekarang saya tinggal di Jakarta.</p>
+<p class="zh">我现在住在雅加达。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">110</span><h3 class="word">nanti</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/nanti/</p>
+<p class="cn">稍后；待会儿</p>
+<p class="ex">Nanti saya telepon kamu.</p>
+<p class="zh">我稍后给你打电话。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">111</span><h3 class="word">besok</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/bəsok/</p>
+<p class="cn">明天</p>
+<p class="ex">Besok kami berangkat pagi.</p>
+<p class="zh">我们明天早上出发。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">112</span><h3 class="word">kemarin</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/kəmarin/</p>
+<p class="cn">昨天</p>
+<p class="ex">Kemarin hujan sepanjang hari.</p>
+<p class="zh">昨天下了一整天雨。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">113</span><h3 class="word">sudah</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/sudah/</p>
+<p class="cn">已经</p>
+<p class="ex">Saya sudah makan.</p>
+<p class="zh">我已经吃了。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">114</span><h3 class="word">belum</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/bəlum/</p>
+<p class="cn">还没</p>
+<p class="ex">Dia belum datang.</p>
+<p class="zh">他还没来。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">115</span><h3 class="word">pernah</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/pərnah/</p>
+<p class="cn">曾经</p>
+<p class="ex">Saya pernah ke Bali.</p>
+<p class="zh">我去过巴厘岛。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">116</span><h3 class="word">selalu</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/səlalu/</p>
+<p class="cn">总是</p>
+<p class="ex">Dia selalu datang tepat waktu.</p>
+<p class="zh">他总是准时到。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">117</span><h3 class="word">sering</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/səriŋ/</p>
+<p class="cn">经常</p>
+<p class="ex">Kami sering makan di luar.</p>
+<p class="zh">我们经常在外面吃饭。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">118</span><h3 class="word">jarang</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/dʒaraŋ/</p>
+<p class="cn">很少</p>
+<p class="ex">Sekarang dia jarang berolahraga.</p>
+<p class="zh">现在他很少运动。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">119</span><h3 class="word">kadang</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/kadaŋ/</p>
+<p class="cn">有时</p>
+<p class="ex">Kadang saya masak sendiri.</p>
+<p class="zh">有时我自己做饭。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">120</span><h3 class="word">mulai</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/mulai̯/</p>
+<p class="cn">开始</p>
+<p class="ex">Kelas mulai pukul delapan.</p>
+<p class="zh">课八点开始。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">121</span><h3 class="word">selesai</h3><span class="pos">v.</span>
+</div>
+<p class="ipa">/sələsai̯/</p>
+<p class="cn">结束；完成</p>
+<p class="ex">Pekerjaan itu selesai kemarin.</p>
+<p class="zh">那项工作昨天完成了。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">122</span><h3 class="word">langsung</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/laŋsuŋ/</p>
+<p class="cn">马上；直接</p>
+<p class="ex">Saya langsung pulang.</p>
+<p class="zh">我马上回家。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">123</span><h3 class="word">sebentar</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/səbəntar/</p>
+<p class="cn">一会儿；等一下</p>
+<p class="ex">Tunggu sebentar, ya.</p>
+<p class="zh">等一下。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">124</span><h3 class="word">telat</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/təlat/</p>
+<p class="cn">迟到（口语）</p>
+<p class="ex">Maaf, saya telat.</p>
+<p class="zh">对不起，我迟到了。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">125</span><h3 class="word">cepat</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/tʃəpat/</p>
+<p class="cn">快；迅速</p>
+<p class="ex">Kereta ini sangat cepat.</p>
+<p class="zh">这列火车非常快。</p>
+</article>
+</div></section>
+<section class="group"><h2><span class="gname">六、数字与数量</span><span class="gcount">25 词</span></h2><div class="grid">
+<article class="card"><div class="card-top">
+<span class="num">126</span><h3 class="word">nol</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/nol/</p>
+<p class="cn">零</p>
+<p class="ex">Nomor itu nol.</p>
+<p class="zh">那个号码是零。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">127</span><h3 class="word">satu</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/satu/</p>
+<p class="cn">一</p>
+<p class="ex">Saya punya satu buku.</p>
+<p class="zh">我有一本书。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">128</span><h3 class="word">dua</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/dua/</p>
+<p class="cn">二</p>
+<p class="ex">Ada dua orang di sini.</p>
+<p class="zh">这里有两个人。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">129</span><h3 class="word">tiga</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/tiɡa/</p>
+<p class="cn">三</p>
+<p class="ex">Saya membeli tiga apel.</p>
+<p class="zh">我买了三个苹果。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">130</span><h3 class="word">empat</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/əmpat/</p>
+<p class="cn">四</p>
+<p class="ex">Kami tinggal empat hari.</p>
+<p class="zh">我们住四天。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">131</span><h3 class="word">lima</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/lima/</p>
+<p class="cn">五</p>
+<p class="ex">Ada lima kursi.</p>
+<p class="zh">有五把椅子。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">132</span><h3 class="word">enam</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/ənam/</p>
+<p class="cn">六</p>
+<p class="ex">Saya bangun jam enam.</p>
+<p class="zh">我六点起床。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">133</span><h3 class="word">tujuh</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/tudʒuh/</p>
+<p class="cn">七</p>
+<p class="ex">Ada tujuh hari dalam seminggu.</p>
+<p class="zh">一周有七天。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">134</span><h3 class="word">delapan</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/dəlapan/</p>
+<p class="cn">八</p>
+<p class="ex">Dia punya delapan buku.</p>
+<p class="zh">他有八本书。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">135</span><h3 class="word">sembilan</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/səmbilan/</p>
+<p class="cn">九</p>
+<p class="ex">Toko buka jam sembilan.</p>
+<p class="zh">商店九点开门。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">136</span><h3 class="word">sepuluh</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/səpuluh/</p>
+<p class="cn">十</p>
+<p class="ex">Saya butuh sepuluh menit.</p>
+<p class="zh">我需要十分钟。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">137</span><h3 class="word">sebelas</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/səbəlas/</p>
+<p class="cn">十一</p>
+<p class="ex">Kelas mulai jam sebelas.</p>
+<p class="zh">课十一点开始。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">138</span><h3 class="word">dua belas</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/dua bəlas/</p>
+<p class="cn">十二</p>
+<p class="ex">Ada dua belas bulan dalam setahun.</p>
+<p class="zh">一年有十二个月。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">139</span><h3 class="word">dua puluh</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/dua puluh/</p>
+<p class="cn">二十</p>
+<p class="ex">Dia berumur dua puluh tahun.</p>
+<p class="zh">他二十岁。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">140</span><h3 class="word">seratus</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/səratʊs/</p>
+<p class="cn">一百</p>
+<p class="ex">Ada seratus orang di aula.</p>
+<p class="zh">大厅里有一百人。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">141</span><h3 class="word">seribu</h3><span class="pos">num.</span>
+</div>
+<p class="ipa">/səribu/</p>
+<p class="cn">一千</p>
+<p class="ex">Saya bayar seribu rupiah.</p>
+<p class="zh">我付一千印尼盾。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">142</span><h3 class="word">sangat</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/saŋat/</p>
+<p class="cn">很；非常</p>
+<p class="ex">Dia sangat rajin.</p>
+<p class="zh">他很勤奋。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">143</span><h3 class="word">terlalu</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/tərlalu/</p>
+<p class="cn">太；过于</p>
+<p class="ex">Kopi ini terlalu manis.</p>
+<p class="zh">这咖啡太甜了。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">144</span><h3 class="word">lebih</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/ləbih/</p>
+<p class="cn">更</p>
+<p class="ex">Ini lebih murah dari itu.</p>
+<p class="zh">这个比那个便宜。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">145</span><h3 class="word">paling</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/paliŋ/</p>
+<p class="cn">最</p>
+<p class="ex">Dia paling tinggi di kelas.</p>
+<p class="zh">他是班里最高的。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">146</span><h3 class="word">cukup</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/tʃukup/</p>
+<p class="cn">足够；相当</p>
+<p class="ex">Uangnya cukup untuk seminggu.</p>
+<p class="zh">钱够用一周。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">147</span><h3 class="word">banyak</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/banyak/</p>
+<p class="cn">多</p>
+<p class="ex">Banyak orang menunggu di luar.</p>
+<p class="zh">很多人在外面等。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">148</span><h3 class="word">sedikit</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/sədikit/</p>
+<p class="cn">少；一点</p>
+<p class="ex">Saya butuh sedikit gula.</p>
+<p class="zh">我需要一点糖。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">149</span><h3 class="word">semua</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/səmua/</p>
+<p class="cn">所有；全部</p>
+<p class="ex">Semua kursi sudah penuh.</p>
+<p class="zh">所有座位都满了。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">150</span><h3 class="word">hanya</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/hanya/</p>
+<p class="cn">只；仅仅</p>
+<p class="ex">Saya hanya punya satu.</p>
+<p class="zh">我只有一个。</p>
+</article>
+</div></section>
+<section class="group"><h2><span class="gname">七、形容词与描述</span><span class="gcount">25 词</span></h2><div class="grid">
+<article class="card"><div class="card-top">
+<span class="num">151</span><h3 class="word">kecil</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/kətʃil/</p>
+<p class="cn">小</p>
+<p class="ex">Anak itu masih kecil.</p>
+<p class="zh">那孩子还小。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">152</span><h3 class="word">panjang</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/pandʒaŋ/</p>
+<p class="cn">长</p>
+<p class="ex">Jalan ini panjang sekali.</p>
+<p class="zh">这条路很长。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">153</span><h3 class="word">pendek</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/pəndek/</p>
+<p class="cn">短</p>
+<p class="ex">Ceritanya pendek tapi bagus.</p>
+<p class="zh">故事短但很好。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">154</span><h3 class="word">tinggi</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/tiŋɡi/</p>
+<p class="cn">高</p>
+<p class="ex">Gedung itu sangat tinggi.</p>
+<p class="zh">那栋楼很高。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">155</span><h3 class="word">rendah</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/rəndah/</p>
+<p class="cn">低</p>
+<p class="ex">Harga di sini lebih rendah.</p>
+<p class="zh">这里的价格更低。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">156</span><h3 class="word">baru</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/baru/</p>
+<p class="cn">新</p>
+<p class="ex">Saya membeli mobil baru.</p>
+<p class="zh">我买了新车。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">157</span><h3 class="word">lama</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/lama/</p>
+<p class="cn">旧；久</p>
+<p class="ex">Kami menunggu lama.</p>
+<p class="zh">我们等了很久。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">158</span><h3 class="word">bagus</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/baɡus/</p>
+<p class="cn">好；漂亮</p>
+<p class="ex">Ide kamu bagus.</p>
+<p class="zh">你的主意很好。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">159</span><h3 class="word">jelek</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/dʒələk/</p>
+<p class="cn">坏；丑</p>
+<p class="ex">Cuaca hari ini jelek.</p>
+<p class="zh">今天天气不好。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">160</span><h3 class="word">mudah</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/mudah/</p>
+<p class="cn">容易</p>
+<p class="ex">Soal ini mudah.</p>
+<p class="zh">这道题容易。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">161</span><h3 class="word">sulit</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/sulit/</p>
+<p class="cn">难</p>
+<p class="ex">Bahasa ini sulit diucapkan.</p>
+<p class="zh">这门语言很难发音。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">162</span><h3 class="word">penting</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/pəntiŋ/</p>
+<p class="cn">重要</p>
+<p class="ex">Kesehatan lebih penting.</p>
+<p class="zh">健康更重要。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">163</span><h3 class="word">benar</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/bənar/</p>
+<p class="cn">正确；真的</p>
+<p class="ex">Jawaban kamu benar.</p>
+<p class="zh">你的答案正确。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">164</span><h3 class="word">salah</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/salah/</p>
+<p class="cn">错；错误的</p>
+<p class="ex">Saya salah alamat.</p>
+<p class="zh">我走错地址了。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">165</span><h3 class="word">lambat</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/lambat/</p>
+<p class="cn">慢</p>
+<p class="ex">Koneksi internet di sini lambat.</p>
+<p class="zh">这里的网速很慢。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">166</span><h3 class="word">murah</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/murah/</p>
+<p class="cn">便宜</p>
+<p class="ex">Makanan di sini murah.</p>
+<p class="zh">这里的食物便宜。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">167</span><h3 class="word">mahal</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/mahal/</p>
+<p class="cn">贵</p>
+<p class="ex">Tas itu terlalu mahal.</p>
+<p class="zh">那个包太贵了。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">168</span><h3 class="word">bersih</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/bərsih/</p>
+<p class="cn">干净</p>
+<p class="ex">Airnya bersih dan dingin.</p>
+<p class="zh">水干净又凉。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">169</span><h3 class="word">kotor</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/kotor/</p>
+<p class="cn">脏</p>
+<p class="ex">Tangan kamu kotor.</p>
+<p class="zh">你的手很脏。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">170</span><h3 class="word">panas</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/panas/</p>
+<p class="cn">热</p>
+<p class="ex">Hari ini panas sekali.</p>
+<p class="zh">今天很热。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">171</span><h3 class="word">dingin</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/diŋin/</p>
+<p class="cn">冷；凉</p>
+<p class="ex">Angin malam terasa dingin.</p>
+<p class="zh">晚风很凉。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">172</span><h3 class="word">enak</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/enak/</p>
+<p class="cn">好吃；舒服</p>
+<p class="ex">Sup ini enak sekali.</p>
+<p class="zh">这汤很好喝。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">173</span><h3 class="word">ramai</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/ramai/</p>
+<p class="cn">热闹；拥挤</p>
+<p class="ex">Kota ini sangat ramai.</p>
+<p class="zh">这座城市很热闹。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">174</span><h3 class="word">sibuk</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/sibuk/</p>
+<p class="cn">忙</p>
+<p class="ex">Dia sibuk sejak pagi.</p>
+<p class="zh">他从早上就很忙。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">175</span><h3 class="word">senang</h3><span class="pos">adj.</span>
+</div>
+<p class="ipa">/sənaŋ/</p>
+<p class="cn">高兴；喜欢</p>
+<p class="ex">Saya senang bertemu kamu.</p>
+<p class="zh">很高兴见到你。</p>
+</article>
+</div></section>
+<section class="group"><h2><span class="gname">八、连接词与功能词</span><span class="gcount">25 词</span></h2><div class="grid">
+<article class="card"><div class="card-top">
+<span class="num">176</span><h3 class="word">dan</h3><span class="pos">conj.</span>
+</div>
+<p class="ipa">/dan/</p>
+<p class="cn">和；与</p>
+<p class="ex">Saya suka kopi dan teh.</p>
+<p class="zh">我喜欢咖啡和茶。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">177</span><h3 class="word">atau</h3><span class="pos">conj.</span>
+</div>
+<p class="ipa">/atau̯/</p>
+<p class="cn">或者</p>
+<p class="ex">Mau teh atau kopi?</p>
+<p class="zh">要茶还是咖啡？</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">178</span><h3 class="word">tapi</h3><span class="pos">conj.</span>
+</div>
+<p class="ipa">/tapi/</p>
+<p class="cn">但是</p>
+<p class="ex">Dia pintar tapi malas.</p>
+<p class="zh">他聪明但懒。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">179</span><h3 class="word">karena</h3><span class="pos">conj.</span>
+</div>
+<p class="ipa">/karəna/</p>
+<p class="cn">因为</p>
+<p class="ex">Saya tinggal di rumah karena hujan.</p>
+<p class="zh">因为下雨，我待在家里。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">180</span><h3 class="word">jadi</h3><span class="pos">conj.</span>
+</div>
+<p class="ipa">/dʒadi/</p>
+<p class="cn">所以</p>
+<p class="ex">Hujan deras, jadi kami tidak pergi.</p>
+<p class="zh">雨很大，所以我们没去。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">181</span><h3 class="word">kalau</h3><span class="pos">conj.</span>
+</div>
+<p class="ipa">/kalau̯/</p>
+<p class="cn">如果；要是</p>
+<p class="ex">Kalau kamu datang, saya tunggu.</p>
+<p class="zh">如果你来，我就等。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">182</span><h3 class="word">udah</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/udah/</p>
+<p class="cn">已经（口语）</p>
+<p class="ex">Saya udah makan.</p>
+<p class="zh">我已经吃了。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">183</span><h3 class="word">supaya</h3><span class="pos">conj.</span>
+</div>
+<p class="ipa">/supaja/</p>
+<p class="cn">为了；以便</p>
+<p class="ex">Dia belajar keras supaya lulus.</p>
+<p class="zh">他努力学习，为了通过考试。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">184</span><h3 class="word">nggak</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/ŋɡak/</p>
+<p class="cn">不；没有（口语）</p>
+<p class="ex">Saya nggak mau.</p>
+<p class="zh">我不想要。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">185</span><h3 class="word">yang</h3><span class="pos">pron.</span>
+</div>
+<p class="ipa">/jaŋ/</p>
+<p class="cn">……的（关系代词）</p>
+<p class="ex">Orang yang datang itu guru saya.</p>
+<p class="zh">来的那个人是我的老师。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">186</span><h3 class="word">ini</h3><span class="pos">pron.</span>
+</div>
+<p class="ipa">/ini/</p>
+<p class="cn">这；这个</p>
+<p class="ex">Ini buku saya.</p>
+<p class="zh">这是我的书。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">187</span><h3 class="word">itu</h3><span class="pos">pron.</span>
+</div>
+<p class="ipa">/itu/</p>
+<p class="cn">那；那个</p>
+<p class="ex">Itu rumah mereka.</p>
+<p class="zh">那是他们的家。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">188</span><h3 class="word">di</h3><span class="pos">prep.</span>
+</div>
+<p class="ipa">/di/</p>
+<p class="cn">在</p>
+<p class="ex">Kuncinya ada di meja.</p>
+<p class="zh">钥匙在桌上。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">189</span><h3 class="word">ke</h3><span class="pos">prep.</span>
+</div>
+<p class="ipa">/kə/</p>
+<p class="cn">到；往</p>
+<p class="ex">Saya pergi ke pasar.</p>
+<p class="zh">我去市场。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">190</span><h3 class="word">dari</h3><span class="pos">prep.</span>
+</div>
+<p class="ipa">/dari/</p>
+<p class="cn">从；来自</p>
+<p class="ex">Dia datang dari Surabaya.</p>
+<p class="zh">他从泗水来。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">191</span><h3 class="word">untuk</h3><span class="pos">prep.</span>
+</div>
+<p class="ipa">/untuk/</p>
+<p class="cn">为了；给</p>
+<p class="ex">Hadiah ini untuk kamu.</p>
+<p class="zh">这个礼物给你。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">192</span><h3 class="word">dengan</h3><span class="pos">prep.</span>
+</div>
+<p class="ipa">/dəŋan/</p>
+<p class="cn">和；用</p>
+<p class="ex">Saya pergi dengan seorang teman.</p>
+<p class="zh">我和一位朋友一起去。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">193</span><h3 class="word">tanpa</h3><span class="pos">prep.</span>
+</div>
+<p class="ipa">/tanpa/</p>
+<p class="cn">没有；不带</p>
+<p class="ex">Kopi tanpa gula lebih sehat.</p>
+<p class="zh">不加糖的咖啡更健康。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">194</span><h3 class="word">tentang</h3><span class="pos">prep.</span>
+</div>
+<p class="ipa">/təntaŋ/</p>
+<p class="cn">关于</p>
+<p class="ex">Kami berbicara tentang pekerjaan.</p>
+<p class="zh">我们谈论工作。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">195</span><h3 class="word">setelah</h3><span class="pos">conj.</span>
+</div>
+<p class="ipa">/sətəlah/</p>
+<p class="cn">在……之后</p>
+<p class="ex">Setelah makan, kami tidur.</p>
+<p class="zh">吃完后我们睡觉。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">196</span><h3 class="word">sebelum</h3><span class="pos">conj.</span>
+</div>
+<p class="ipa">/səbəlum/</p>
+<p class="cn">在……之前</p>
+<p class="ex">Cuci tangan sebelum makan.</p>
+<p class="zh">饭前洗手。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">197</span><h3 class="word">selama</h3><span class="pos">prep.</span>
+</div>
+<p class="ipa">/səlama/</p>
+<p class="cn">在……期间</p>
+<p class="ex">Selama liburan kami di rumah.</p>
+<p class="zh">假期期间我们在家。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">198</span><h3 class="word">sampai</h3><span class="pos">prep.</span>
+</div>
+<p class="ipa">/sampai̯/</p>
+<p class="cn">直到</p>
+<p class="ex">Toko buka sampai malam.</p>
+<p class="zh">商店开到晚上。</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">199</span><h3 class="word">gimana</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/ɡimana/</p>
+<p class="cn">怎么样（口语）</p>
+<p class="ex">Gimana kabarmu?</p>
+<p class="zh">你最近怎么样？</p>
+</article>
+<article class="card"><div class="card-top">
+<span class="num">200</span><h3 class="word">bahkan</h3><span class="pos">adv.</span>
+</div>
+<p class="ipa">/bahkan/</p>
+<p class="cn">甚至；连</p>
+<p class="ex">Bahkan anak kecil tahu itu.</p>
+<p class="zh">连小孩都知道那件事。</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap"><h2>说明</h2>
+<p>静态版不含 JavaScript，因此只有浏览和打印功能；交互功能请用 Safari / Chrome 打开原文件。</p>
+</div></footer>
+</body>
+</html>
