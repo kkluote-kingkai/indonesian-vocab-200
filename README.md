@@ -1,17 +1,10 @@
-# 印尼语 200 日常口语高频词 · 静态站点
+# 印尼语 200 日常口语高频词 · 交互版
 
-这个仓库把词表发布成静态网页，方便在 iPhone Safari 里打开交互版（本地 Quick Look 不执行 JS，所以不能用“文件”App 直接点 HTML）。
-
-## 文件
-
-- `index.html` — 入口，列出三个版本
-- `vocab.html` — 交互版：搜索、分组筛选、朗读、掌握进度（推荐）
-- `vocab-static.html` — 无 JS 静态版，可预览/打印
-- `vocab.pdf` — PDF，离线阅读/打印
+`vocab.html` — 交互版：搜索、分组筛选、朗读、掌握进度。
 
 ## 用法
 
-访问站点首页，点「交互版」。在 iPhone Safari 中：
+直接用 Safari / Chrome 打开 `vocab.html`。在 iPhone Safari 中：
 
 - 顶部「朗读语音」会显示当前语音；推荐 **Amira（ms-MY）**，也可选 **Damayanti（id-ID）**
 - 如果显示的是默认语音，到「设置 → 辅助功能 → 朗读内容 → 声音」下载印尼语或马来语语音
